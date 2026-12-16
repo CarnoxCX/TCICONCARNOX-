@@ -157,7 +157,7 @@ footer{text-align:center;padding:30px 12px 35px;margin-top:35px;color:#9aada0;bo
 </section>
 <section id="dino-detalle" class="section">
   <div class="dino-detail-panel">
-    <button class="back-button" onclick="showPage('carnivoros')">← Volver a carnívoros</button>
+    <button class="back-button" onclick="showPage('criaturas')">← Volver a dinosaurios</button>
     <div class="dino-detail-content">
       <div class="dino-detail-image"><img id="detail-image" src="" alt=""></div>
       <div class="dino-detail-copy"><span class="dino-tag">CARNÍVORO</span><h2 id="detail-name"></h2><p id="detail-description"></p></div>
@@ -194,7 +194,7 @@ function showPage(page,button){
   document.querySelectorAll('.section').forEach(section=>section.classList.remove('active'));
   target.classList.add('active');
   document.querySelectorAll('nav button').forEach(item=>item.classList.remove('active'));
-  const navPage=page==='carnivoros'||page==='herbivoros'||page==='supervivencia'?'guias':page;
+  const navPage=page==='carnivoros'||page==='herbivoros'||page==='dino-detalle'?'criaturas':page==='supervivencia'?'guias':page;
   const navButton=button||document.querySelector('nav button[data-page="'+navPage+'"]');
   if(navButton)navButton.classList.add('active');
   window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
