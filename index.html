@@ -7,7 +7,7 @@
 <meta name="description" content="Wiki independiente de The Cursed Isle: guías, criaturas y supervivencia.">
 <title>TCICONCARNOX | The Cursed Isle</title>
 <style>
-:root{color-scheme:dark;--leaf:#a9d7b2;--leaf-bright:#c9f5d0;--glass:rgba(15,28,21,.66);--line:rgba(218,255,226,.19);--muted:#b4c8b9;--shadow:0 18px 55px rgba(0,0,0,.32)}
+:root{color-scheme:dark;--leaf:#a9e6b5;--leaf-bright:#dcffe1;--glass:rgba(16,31,23,.43);--line:rgba(225,255,231,.27);--muted:#c5d9ca;--shadow:0 18px 55px rgba(0,0,0,.24);--mint:#b9f4c7;--lime:#d7f28b;--aqua:#9ce8df;--gold:#f0d49b}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:Inter,Segoe UI,Arial,sans-serif;background:#101813 url('images/backgrounds/fondo.png') center/cover fixed;color:#f4faf5;min-height:100vh;overflow-x:hidden}
@@ -16,7 +16,7 @@ button{font:inherit}
 header{position:relative;text-align:center;padding:34px 18px 25px;background:linear-gradient(180deg,rgba(5,13,8,.82),rgba(8,20,13,.38));border-bottom:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);animation:dropIn .8s both}
 .logo{font-size:clamp(25px,5vw,39px);font-weight:850;letter-spacing:.17em;color:#e7f8e9;text-shadow:0 0 25px rgba(146,220,158,.28)}
 .subtitle{color:#b7cbbb;margin-top:9px;font-size:13px;letter-spacing:.08em}
-nav{position:sticky;top:0;z-index:20;display:flex;justify-content:center;flex-wrap:wrap;gap:9px;padding:13px 12px;background:rgba(8,19,13,.72);border-bottom:1px solid rgba(220,255,226,.13);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:center;flex-wrap:wrap;gap:9px;padding:13px 12px;background:rgba(8,19,13,.48);border-bottom:1px solid rgba(220,255,226,.13);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 nav button,.category,.back-button{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(230,255,236,.12),rgba(230,255,236,.035));border:1px solid var(--line);color:#f3fff5;padding:11px 19px;border-radius:12px;cursor:pointer;transition:transform .28s cubic-bezier(.2,.8,.2,1),background .28s,border-color .28s,box-shadow .28s}
 nav button:after,.category:after{content:"";position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(110deg,transparent,rgba(255,255,255,.13),transparent);transition:transform .65s}
 nav button:hover:after,.category:hover:after{transform:translateX(120%)}
@@ -26,8 +26,8 @@ button:focus-visible{outline:2px solid var(--leaf-bright);outline-offset:3px}
 main{width:min(1100px,100%);margin:auto;padding:34px 20px 20px}
 .section{display:none;padding:12px 0 24px}
 .section.active{display:block;animation:sectionIn .48s cubic-bezier(.2,.75,.25,1) both}
-.hero,.info,.category,.dino-card{background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
-.hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:clamp(48px,9vw,90px) 22px;border-radius:25px;background:linear-gradient(135deg,rgba(28,61,39,.8),rgba(9,23,15,.76)),url('images/backgrounds/fondo.png') center/cover}
+.hero,.info,.category,.dino-card{background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(15px)}
+.hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:clamp(48px,9vw,90px) 22px;border-radius:25px;background:linear-gradient(135deg,rgba(35,78,53,.54),rgba(12,32,23,.48)),url('images/backgrounds/fondo.png') center/cover}
 .hero:before,.hero:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(2px);pointer-events:none}
 .hero:before{width:260px;height:260px;right:-100px;top:-130px;background:rgba(159,224,166,.12);animation:floatGlow 9s ease-in-out infinite alternate}
 .hero:after{width:190px;height:190px;left:-90px;bottom:-110px;background:rgba(89,155,104,.15);animation:floatGlow 11s ease-in-out infinite alternate-reverse}
@@ -41,15 +41,24 @@ main{width:min(1100px,100%);margin:auto;padding:34px 20px 20px}
 .category p{font-size:13px;line-height:1.6;color:var(--muted)}
 .info{margin-top:18px;padding:22px;border-radius:17px;color:#c5d6c9;line-height:1.75}
 .dino-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.dino-card{position:relative;overflow:hidden;border-radius:18px;min-height:260px;display:flex;flex-direction:column;transition:transform .32s,border-color .32s,box-shadow .32s}
-.dino-card:hover{transform:translateY(-7px);border-color:rgba(191,241,198,.55);box-shadow:0 22px 45px rgba(0,0,0,.4),0 0 25px rgba(138,204,148,.12)}
-.dino-image{height:185px;display:grid;place-items:center;padding:10px;background:radial-gradient(ellipse,rgba(154,213,160,.13),transparent 68%)}
+ .dino-card{cursor:pointer;position:relative;overflow:hidden;border-radius:18px;min-height:260px;display:flex;flex-direction:column;transition:transform .32s,border-color .32s,box-shadow .32s}
+ .dino-card:hover{transform:translateY(-7px);border-color:rgba(191,241,198,.75);box-shadow:0 22px 45px rgba(0,0,0,.4),0 0 25px rgba(138,204,148,.12)}
+.dino-image{height:185px;display:grid;place-items:center;padding:10px;background:radial-gradient(ellipse,rgba(154,213,160,.19),transparent 68%)}
 .dino-image img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 12px rgba(0,0,0,.38));transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .dino-card:hover .dino-image img{transform:scale(1.07) translateY(-3px)}
 .dino-name{padding:14px 16px 17px;border-top:1px solid rgba(220,255,226,.12);font-weight:700;letter-spacing:.04em;color:#e6f6e8}
 .dino-tag{display:inline-block;margin-left:8px;padding:4px 8px;border:1px solid rgba(181,228,188,.2);border-radius:20px;color:#b9d9bf;font-size:10px;font-weight:500;letter-spacing:.05em}
-.carnivore-panel{padding:clamp(18px,4vw,30px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(rgba(8,19,13,.78),rgba(8,19,13,.88)),url('images/backgrounds/fondo-carnivoros.png') center/cover;box-shadow:var(--shadow)}
+.carnivore-panel{padding:clamp(18px,4vw,30px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(rgba(8,19,13,.48),rgba(8,19,13,.58)),url('images/backgrounds/fondo-carnivoros.png') center/cover;box-shadow:var(--shadow)}
 footer{text-align:center;padding:30px 12px 35px;margin-top:35px;color:#9aada0;border-top:1px solid var(--line);font-size:12px;background:rgba(5,13,8,.38)}
+.dino-card{background:rgba(17,34,24,.42);backdrop-filter:blur(17px);-webkit-backdrop-filter:blur(17px)}
+.dino-detail-panel{padding:clamp(17px,4vw,30px);border:1px solid rgba(225,255,231,.3);border-radius:23px;background:linear-gradient(115deg,rgba(7,19,12,.38),rgba(9,22,14,.58)),url('images/backgrounds/fondo-carnivoros.png') center/cover;box-shadow:var(--shadow);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.dino-detail-content{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(220px,.9fr);align-items:center;gap:clamp(15px,4vw,35px);margin-top:18px;min-height:330px}
+.dino-detail-image{min-height:280px;display:grid;place-items:center;background:radial-gradient(ellipse,rgba(177,238,180,.22),transparent 68%);border-radius:18px}
+.dino-detail-image img{width:100%;max-height:390px;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(0,0,0,.5));animation:detailReveal .55s cubic-bezier(.2,.8,.2,1) both}
+.dino-detail-copy h2{font-size:clamp(28px,5vw,42px);margin:14px 0;color:#f1ffe9;text-shadow:0 4px 20px rgba(0,0,0,.55)}
+.dino-detail-copy p{color:#e0eee1;line-height:1.8;font-size:15px}
+@keyframes detailReveal{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:650px){.dino-detail-content{grid-template-columns:1fr;gap:8px}.dino-detail-image{min-height:220px}.dino-detail-image img{max-height:280px}.dino-detail-copy{text-align:center;padding:8px 5px 15px}}
 @keyframes sectionIn{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
 @keyframes dropIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
 @keyframes floatGlow{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(12px,17px,0) scale(1.12)}}
@@ -93,12 +102,21 @@ footer{text-align:center;padding:30px 12px 35px;margin-top:35px;color:#9aada0;bo
     <h2>🦖 Guías de carnívoros</h2>
     <p class="section-intro">Explora los depredadores incorporados a la enciclopedia.</p>
     <div class="dino-grid">
-      <article class="dino-card"><div class="dino-image"><img src="images/carnivoros/coelophisis.png" alt="Coelophysis" loading="lazy"></div><div class="dino-name">Coelophysis <span class="dino-tag">Carnívoro</span></div></article>
-      <article class="dino-card"><div class="dino-image"><img src="images/carnivoros/T-Rex.png" alt="T-Rex" loading="lazy"></div><div class="dino-name">T-Rex <span class="dino-tag">Carnívoro</span></div></article>
-      <article class="dino-card"><div class="dino-image"><img src="images/carnivoros/Dilophosaurio.png" alt="Dilophosaurio" loading="lazy"></div><div class="dino-name">Dilophosaurio <span class="dino-tag">Carnívoro</span></div></article>
-      <article class="dino-card"><div class="dino-image"><img src="images/carnivoros/Gualong.png" alt="Gualong" loading="lazy"></div><div class="dino-name">Gualong <span class="dino-tag">Carnívoro</span></div></article>
-      <article class="dino-card"><div class="dino-image"><img src="images/carnivoros/Austroraptor.png" alt="Austroraptor" loading="lazy"></div><div class="dino-name">Austroraptor <span class="dino-tag">Carnívoro</span></div></article>
-      <article class="dino-card"><div class="dino-image"><img src="images/carnivoros/Deinonichus.png" alt="Deinonichus" loading="lazy"></div><div class="dino-name">Deinonichus <span class="dino-tag">Carnívoro</span></div></article>
+      <article class="dino-card" role="button" tabindex="0" onclick="showDino('Coelophysis','coelophisis.png','Pequeño terópodo ágil.')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDino('Coelophysis','coelophisis.png','Pequeño terópodo ágil.')}"><div class="dino-image"><img src="images/carnivoros/coelophisis.png" alt="Coelophysis" loading="lazy"></div><div class="dino-name">Coelophysis <span class="dino-tag">Carnívoro</span></div></article>
+      <article class="dino-card" role="button" tabindex="0" onclick="showDino('T-Rex','T-Rex.png','Uno de los grandes depredadores de la enciclopedia.')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDino('T-Rex','T-Rex.png','Uno de los grandes depredadores de la enciclopedia.')}"><div class="dino-image"><img src="images/carnivoros/T-Rex.png" alt="T-Rex" loading="lazy"></div><div class="dino-name">T-Rex <span class="dino-tag">Carnívoro</span></div></article>
+      <article class="dino-card" role="button" tabindex="0" onclick="showDino('Dilophosaurio','Dilophosaurio.png','Terópodo reconocido por sus crestas.')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDino('Dilophosaurio','Dilophosaurio.png','Terópodo reconocido por sus crestas.')}"><div class="dino-image"><img src="images/carnivoros/Dilophosaurio.png" alt="Dilophosaurio" loading="lazy"></div><div class="dino-name">Dilophosaurio <span class="dino-tag">Carnívoro</span></div></article>
+      <article class="dino-card" role="button" tabindex="0" onclick="showDino('Gualong','Gualong.png','Pequeño tiranosauroide emplumado.')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDino('Gualong','Gualong.png','Pequeño tiranosauroide emplumado.')}"><div class="dino-image"><img src="images/carnivoros/Gualong.png" alt="Gualong" loading="lazy"></div><div class="dino-name">Gualong <span class="dino-tag">Carnívoro</span></div></article>
+      <article class="dino-card" role="button" tabindex="0" onclick="showDino('Austroraptor','Austroraptor.png','Dromeosáurido de gran tamaño.')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDino('Austroraptor','Austroraptor.png','Dromeosáurido de gran tamaño.')}"><div class="dino-image"><img src="images/carnivoros/Austroraptor.png" alt="Austroraptor" loading="lazy"></div><div class="dino-name">Austroraptor <span class="dino-tag">Carnívoro</span></div></article>
+      <article class="dino-card" role="button" tabindex="0" onclick="showDino('Deinonichus','Deinonichus.png','Dromeosáurido ágil y ligero.')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDino('Deinonichus','Deinonichus.png','Dromeosáurido ágil y ligero.')}"><div class="dino-image"><img src="images/carnivoros/Deinonichus.png" alt="Deinonichus" loading="lazy"></div><div class="dino-name">Deinonichus <span class="dino-tag">Carnívoro</span></div></article>
+    </div>
+  </div>
+</section>
+<section id="dino-detalle" class="section">
+  <div class="dino-detail-panel">
+    <button class="back-button" onclick="showPage('carnivoros')">← Volver a carnívoros</button>
+    <div class="dino-detail-content">
+      <div class="dino-detail-image"><img id="detail-image" src="" alt=""></div>
+      <div class="dino-detail-copy"><span class="dino-tag">CARNÍVORO</span><h2 id="detail-name"></h2><p id="detail-description"></p></div>
     </div>
   </div>
 </section>
@@ -108,6 +126,14 @@ footer{text-align:center;padding:30px 12px 35px;margin-top:35px;color:#9aada0;bo
 </main>
 <footer>TCICONCARNOX © 2026<br><br>Proyecto independiente. No oficial.</footer>
 <script>
+function showDino(name,file,description){
+  const image=document.getElementById('detail-image');
+  image.src='images/carnivoros/'+file;
+  image.alt=name;
+  document.getElementById('detail-name').textContent=name;
+  document.getElementById('detail-description').textContent=description;
+  showPage('dino-detalle');
+}
 function showPage(page,button){
   const target=document.getElementById(page);
   if(!target)return;
