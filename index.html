@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TCICONCARNOX | The Cursed Isle</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101613;
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    padding: 25px 15px;
+    text-align: center;
+    background: rgba(0,0,0,0.35);
+    border-bottom: 1px solid #ffffff20;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    color: #d9e8dc;
+    letter-spacing: 3px;
+}
+
+.subtitle {
+    color: #a8b9ac;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 18px 10px;
+}
+
+nav button, .category {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.25s;
+    font-size: 14px;
+}
+
+nav button:hover, .category:hover {
+    background: rgba(255,255,255,0.16);
+    border-color: #b7d5bd;
+}
+
+main {
+    max-width: 950px;
+    margin: auto;
+    padding: 25px 18px;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 15px;
+    border: 1px solid #ffffff25;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #243b2d, #111b16);
+}
+
+.hero h1 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #c0d0c3;
+    line-height: 1.7;
+}
+
+.section {
+    display: none;
+    padding-top: 25px;
+}
+
+.section.active {
+    display: block;
+}
+
+h2 {
+    margin-bottom: 18px;
+    color: #d8e9dc;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.category {
+    text-align: left;
+    min-height: 110px;
+}
+
+.category h3 {
+    margin-bottom: 10px;
+    font-size: 19px;
+}
+
+.category p {
+    color: #b4c2b7;
+    font-size: 13px;
+}
+
+.info {
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid #ffffff20;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.04);
+    color: #b9c8bd;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 10px;
+    margin-top: 45px;
+    color: #84958a;
+    border-top: 1px solid #ffffff20;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">TCICONCARNOX</div>
+    <p class="subtitle">Wiki independiente de The Cursed Isle</p>
+</header>
+
+<nav>
+    <button onclick="showPage('inicio')">Inicio</button>
+    <button onclick="showPage('guias')">Guías</button>
+    <button onclick="showPage('criaturas')">Criaturas</button>
+    <button onclick="showPage('acerca')">Acerca de</button>
+</nav>
+
+<main>
+
+<section id="inicio" class="section active">
+    <div class="hero">
+        <h1>THE CURSED ISLE</h1>
+        <p>
+            Explora nuestra enciclopedia independiente.
+            Encuentra información, guías y descubre
+            todo sobre las criaturas de la isla.
+        </p>
+    </div>
+</section>
+
+<section id="guias" class="section">
+    <h2>📖 Biblioteca de guías</h2>
+
+    <div class="categories">
+        <button class="category" onclick="showPage('carnivoros')">
+            <h3>🦖 Carnívoros</h3>
+            <p>Guías y consejos para depredadores.</p>
+        </button>
+
+        <button class="category" onclick="showPage('herbivoros')">
+            <h3>🌿 Herbívoros</h3>
+            <p>Información para supervivientes herbívoros.</p>
+        </button>
+
+        <button class="category" onclick="showPage('supervivencia')">
+            <h3>🏕️ Supervivencia</h3>
+            <p>Consejos para sobrevivir en la isla.</p>
+        </button>
+    </div>
+</section>
+
+<section id="criaturas" class="section">
+    <h2>🦕 Criaturas</h2>
+    <div class="info">
+        Próximamente encontrarás aquí el catálogo
+        de criaturas de The Cursed Isle.
+    </div>
+</section>
+
+<section id="carnivoros" class="section">
+    <h2>🦖 Guías de carnívoros</h2>
+    <div class="info">
+        Próximamente: fichas, estadísticas y guías
+        de los dinosaurios carnívoros.
+    </div>
+</section>
+
+<section id="herbivoros" class="section">
+    <h2>🌿 Guías de herbívoros</h2>
+    <div class="info">
+        Próximamente: fichas, estadísticas y guías
+        de los dinosaurios herbívoros.
+    </div>
+</section>
+
+<section id="supervivencia" class="section">
+    <h2>🏕️ Supervivencia</h2>
+    <div class="info">
+        Próximamente: consejos y estrategias
+        para sobrevivir en The Cursed Isle.
+    </div>
+</section>
+
+<section id="acerca" class="section">
+    <h2>Acerca del proyecto</h2>
+    <div class="info">
+        TCICONCARNOX es una wiki independiente
+        dedicada a The Cursed Isle, creada para
+        reunir información útil para su comunidad.
+    </div>
+</section>
+
+</main>
+
+<footer>
+    TCICONCARNOX © 2026
+    <br><br>
+    Proyecto independiente. No oficial.
+</footer>
+
+<script>
+function showPage(page) {
+    document.querySelectorAll('.section').forEach(section => {
+        section.classList.remove('active');
+    });
+
+    document.getElementById(page).classList.add('active');
+    window.scrollTo(0, 0);
+}
+</script>
+
+</body>
+</html>
