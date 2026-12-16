@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101b16">
-<meta name="description" content="Wiki independiente de The Cursed Isle: guías, criaturas y supervivencia.">
+<meta name="description" content="Wiki independiente de The Cursed Isle: guías, dinosaurios y supervivencia.">
 <title>TCICONCARNOX | The Cursed Isle</title>
 <style>
 :root{color-scheme:dark;--leaf:#a9e6b5;--leaf-bright:#dcffe1;--glass:rgba(16,31,23,.43);--line:rgba(225,255,231,.27);--muted:#c5d9ca;--shadow:0 18px 55px rgba(0,0,0,.24);--mint:#b9f4c7;--lime:#d7f28b;--aqua:#9ce8df;--gold:#f0d49b}
@@ -77,7 +77,7 @@ footer{text-align:center;padding:30px 12px 35px;margin-top:35px;color:#9aada0;bo
   <button class="active" data-page="inicio" onclick="showPage('inicio',this)">Inicio</button>
   <button data-page="guias" onclick="showPage('guias',this)">Guías</button>
   <button data-page="reglas" onclick="showPage('reglas',this)">Reglas</button>
-  <button data-page="criaturas" onclick="showPage('criaturas',this)">Criaturas</button>
+  <button data-page="criaturas" onclick="showPage('criaturas',this)">Dinosaurios</button>
   <button data-page="acerca" onclick="showPage('acerca',this)">Acerca de</button>
 </nav>
 <main>
@@ -85,14 +85,14 @@ footer{text-align:center;padding:30px 12px 35px;margin-top:35px;color:#9aada0;bo
   <div class="hero">
     <span class="dino-tag">ENCICLOPEDIA DE LA COMUNIDAD</span>
     <h1>BIENVENIDO A TCICONCARNOX</h1>
-    <p>¿Eres nuevo en The Cursed Isle o quieres conocer mejor a sus criaturas? Esta wiki independiente está hecha para ayudarte a aprender, mejorar tu experiencia de juego y descubrir cómo aprovechar las características de cada dinosaurio.</p>
-    <div class="home-actions"><button class="home-cta" onclick="showPage('guias')">Explorar las guías →</button><button class="home-cta secondary" onclick="showPage('criaturas')">Conocer las criaturas</button></div>
+    <p>¿Eres nuevo en The Cursed Isle o quieres conocer mejor a sus dinosaurios? Esta wiki independiente está hecha para ayudarte a aprender, mejorar tu experiencia de juego y descubrir cómo aprovechar las características de cada dinosaurio.</p>
+    <div class="home-actions"><button class="home-cta" onclick="showPage('guias')">Explorar las guías →</button><button class="home-cta secondary" onclick="showPage('criaturas')">Conocer los dinosaurios</button></div>
   </div>
   <div class="home-block"><div class="home-heading"><span class="eyebrow">EMPIEZA TU AVENTURA</span><h2>¿Qué encontrarás aquí?</h2><p>Información pensada para jugadores nuevos y veteranos.</p></div>
     <div class="categories home-categories">
       <button class="category" onclick="showPage('reglas')"><h3>📜 Reglas del juego</h3><p>Aprende las normas de juego limpio y evita comportamientos que puedan causar sanciones.</p></button>
       <button class="category" onclick="showPage('criaturas')"><h3>🦕 Datos de dinosaurios</h3><p>Conoce sus características, habilidades, fortalezas y particularidades.</p></button>
-      <button class="category" onclick="showPage('guias')"><h3>📚 Aprende a jugar</h3><p>Guías para entender cómo usar cada criatura y desenvolverte mejor en la isla.</p></button>
+      <button class="category" onclick="showPage('guias')"><h3>📚 Aprende a jugar</h3><p>Guías para entender cómo usar cada dinosaurio y desenvolverte mejor en la isla.</p></button>
       <button class="category" onclick="showPage('supervivencia')"><h3>🧭 Consejos de supervivencia</h3><p>Orientación para explorar, sobrevivir y tomar mejores decisiones durante tus partidas.</p></button>
     </div>
   </div>
@@ -101,12 +101,12 @@ footer{text-align:center;padding:30px 12px 35px;margin-top:35px;color:#9aada0;bo
       <button class="category section-card" onclick="showPage('carnivoros')"><h3>🦖 Carnívoros</h3><p>Fichas y guías de depredadores: conoce sus rasgos y aprende a utilizarlos.</p><span class="card-link">Ver sección →</span></button>
       <button class="category section-card" onclick="showPage('herbivoros')"><h3>🌿 Herbívoros</h3><p>Descubre a los herbívoros, sus características y cómo desenvolverte con ellos.</p><span class="card-link">Ver sección →</span></button>
       <button class="category section-card" onclick="showPage('supervivencia')"><h3>🏕️ Supervivencia</h3><p>Consejos generales para comenzar, explorar y sobrevivir en The Cursed Isle.</p><span class="card-link">Ver sección →</span></button>
-      <button class="category section-card" onclick="showPage('criaturas')"><h3>📖 Catálogo de criaturas</h3><p>Un espacio para consultar las criaturas disponibles en la enciclopedia.</p><span class="card-link">Ver sección →</span></button>
+      <button class="category section-card" onclick="showPage('criaturas')"><h3>📖 Catálogo de dinosaurios</h3><p>Un espacio para consultar los dinosaurios disponibles en la enciclopedia.</p><span class="card-link">Ver sección →</span></button>
       <button class="category section-card" onclick="showPage('guias')"><h3>🗺️ Biblioteca de guías</h3><p>Accede a las guías organizadas por categorías.</p><span class="card-link">Ver sección →</span></button>
       <button class="category section-card" onclick="showPage('acerca')"><h3>ℹ️ Acerca del proyecto</h3><p>Conoce el propósito de TCICONCARNOX y a quienes colaboran en él.</p><span class="card-link">Ver sección →</span></button>
     </div>
   </div>
-  <div class="home-note"><span>🌱</span><p><strong>Un proyecto en crecimiento.</strong> El contenido se irá ampliando con nuevas criaturas, datos y guías. Algunas secciones todavía están en desarrollo.</p></div>
+  <div class="home-note"><span>🌱</span><p><strong>Un proyecto en crecimiento.</strong> El contenido se irá ampliando con nuevos dinosaurios, datos y guías. Algunas secciones todavía están en desarrollo.</p></div>
 </section>
 <section id="guias" class="section">
   <h2>📖 Biblioteca de guías</h2>
@@ -124,8 +124,8 @@ footer{text-align:center;padding:30px 12px 35px;margin-top:35px;color:#9aada0;bo
   <div class="info">Contenido próximamente.</div>
 </section>
 <section id="criaturas" class="section">
-  <h2>🦕 Criaturas</h2>
-  <div class="info">El catálogo general de criaturas se irá ampliando a medida que se incorporen nuevas fichas.</div>
+  <h2>🦕 Dinosaurios</h2>
+  <div class="info">El catálogo general de dinosaurios se irá ampliando a medida que se incorporen nuevas fichas.</div>
 </section>
 <section id="carnivoros" class="section">
   <div class="carnivore-panel">
