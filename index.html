@@ -10,8 +10,8 @@
 :root{color-scheme:dark;--leaf:#a9e6b5;--leaf-bright:#dcffe1;--glass:rgba(16,31,23,.43);--line:rgba(225,255,231,.27);--muted:#c5d9ca;--shadow:0 18px 55px rgba(0,0,0,.24);--mint:#b9f4c7;--lime:#d7f28b;--aqua:#9ce8df;--gold:#f0d49b}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:Inter,Segoe UI,Arial,sans-serif;background:#101813 url('images/backgrounds/fondo.png') center/cover fixed;color:#f4faf5;min-height:100vh;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(115deg,rgba(5,14,9,.86),rgba(8,22,14,.66) 52%,rgba(5,13,9,.84))}
+body{font-family:Inter,Segoe UI,Arial,sans-serif;background:radial-gradient(ellipse at 18% 12%,rgba(91,158,111,.27),transparent 38%),radial-gradient(ellipse at 85% 35%,rgba(69,137,121,.2),transparent 40%),linear-gradient(135deg,#14251b,#1b3023 48%,#102019);color:#f4faf5;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(120deg,rgba(8,19,12,.2),rgba(18,39,26,.12) 52%,rgba(5,16,11,.25))}
 button{font:inherit}
 header{position:relative;text-align:center;padding:34px 18px 25px;background:linear-gradient(180deg,rgba(5,13,8,.82),rgba(8,20,13,.38));border-bottom:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);animation:dropIn .8s both}
 .logo{font-size:clamp(25px,5vw,39px);font-weight:850;letter-spacing:.17em;color:#e7f8e9;text-shadow:0 0 25px rgba(146,220,158,.28)}
@@ -27,7 +27,7 @@ main{width:min(1100px,100%);margin:auto;padding:34px 20px 20px}
 .section{display:none;padding:12px 0 24px}
 .section.active{display:block;animation:sectionIn .48s cubic-bezier(.2,.75,.25,1) both}
 .hero,.info,.category,.dino-card{background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(15px)}
-.hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:clamp(48px,9vw,90px) 22px;border-radius:25px;background:linear-gradient(135deg,rgba(35,78,53,.54),rgba(12,32,23,.48)),url('images/backgrounds/fondo.png') center/cover}
+.hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:clamp(48px,9vw,90px) 22px;border-radius:25px;background:linear-gradient(135deg,rgba(224,255,230,.13),rgba(146,207,159,.055));border:1px solid rgba(231,255,235,.34);box-shadow:0 22px 70px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
 .hero:before,.hero:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(2px);pointer-events:none}
 .hero:before{width:260px;height:260px;right:-100px;top:-130px;background:rgba(159,224,166,.12);animation:floatGlow 9s ease-in-out infinite alternate}
 .hero:after{width:190px;height:190px;left:-90px;bottom:-110px;background:rgba(89,155,104,.15);animation:floatGlow 11s ease-in-out infinite alternate-reverse}
@@ -59,7 +59,7 @@ footer{text-align:center;padding:30px 12px 35px;margin-top:35px;color:#9aada0;bo
 .dino-detail-copy p{color:#e0eee1;line-height:1.8;font-size:15px}
 @keyframes detailReveal{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:650px){.dino-detail-content{grid-template-columns:1fr;gap:8px}.dino-detail-image{min-height:220px}.dino-detail-image img{max-height:280px}.dino-detail-copy{text-align:center;padding:8px 5px 15px}}
-@keyframes sectionIn{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+.home-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:28px}.home-cta{padding:13px 21px;border-radius:12px;border:1px solid rgba(220,255,226,.42);background:rgba(177,231,185,.2);color:#f4fff5;font-weight:700;cursor:pointer;transition:transform .25s,background .25s,box-shadow .25s}.home-cta:hover{transform:translateY(-3px);background:rgba(177,231,185,.3);box-shadow:0 10px 25px rgba(0,0,0,.18)}.home-cta.secondary{background:rgba(255,255,255,.07)}.home-block{margin-top:42px}.home-heading{text-align:center;margin-bottom:20px}.home-heading h2{font-size:clamp(23px,4vw,30px);margin:8px 0}.home-heading p{color:var(--muted);font-size:14px;line-height:1.6}.eyebrow,.credit-label{font-size:10px;letter-spacing:.18em;color:var(--lime);font-weight:800}.home-categories .category{min-height:150px}.section-card{display:flex;flex-direction:column;align-items:flex-start}.card-link{margin-top:auto;padding-top:14px;color:var(--mint);font-size:12px;font-weight:700}.home-note{display:flex;align-items:center;gap:14px;margin-top:26px;padding:19px 22px;border-radius:16px;background:rgba(205,255,214,.09);border:1px solid rgba(220,255,226,.2);color:var(--muted);line-height:1.65}.home-note span{font-size:25px}.home-note strong{color:#e8f8eb}.credits-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px}.credit-card{padding:23px;border:1px solid var(--line);border-radius:18px;background:rgba(207,255,215,.075);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.credit-name{font-size:27px;font-weight:800;color:#eaffeb;margin:13px 0 7px}.credit-card p{font-size:13px;line-height:1.65;color:var(--muted);margin-top:12px}.helper-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.helper-list span{padding:8px 12px;border:1px solid rgba(220,255,226,.23);border-radius:20px;background:rgba(255,255,255,.07);color:#effff0;font-size:13px}.creator-card{background:linear-gradient(135deg,rgba(183,236,190,.16),rgba(255,255,255,.045))}.independent-note{margin-top:20px;color:#9fb5a4;font-size:12px;line-height:1.6;text-align:center}@media(max-width:600px){.home-actions{flex-direction:column}.home-cta{width:100%}.home-block{margin-top:32px}.home-note{align-items:flex-start;padding:16px}}@keyframes sectionIn{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
 @keyframes dropIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
 @keyframes floatGlow{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(12px,17px,0) scale(1.12)}}
 @media(max-width:600px){header{padding:27px 12px 20px}nav{gap:7px;padding:10px 7px}nav button{padding:10px 13px;font-size:13px}main{padding:23px 13px}.hero{border-radius:19px}.dino-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.dino-card{min-height:205px}.dino-image{height:145px;padding:6px}.dino-name{font-size:13px;padding:12px 10px}.dino-tag{display:table;margin:7px 0 0}}
@@ -80,9 +80,29 @@ footer{text-align:center;padding:30px 12px 35px;margin-top:35px;color:#9aada0;bo
 <main>
 <section id="inicio" class="section active">
   <div class="hero">
-    <h1>THE CURSED ISLE</h1>
-    <p>Explora nuestra enciclopedia independiente. Encuentra información, consulta guías y descubre las criaturas que habitan la isla.</p>
+    <span class="dino-tag">ENCICLOPEDIA DE LA COMUNIDAD</span>
+    <h1>BIENVENIDO A TCICONCARNOX</h1>
+    <p>¿Eres nuevo en The Cursed Isle o quieres conocer mejor a sus criaturas? Esta wiki independiente está hecha para ayudarte a aprender, mejorar tu experiencia de juego y descubrir cómo aprovechar las características de cada dinosaurio.</p>
+    <div class="home-actions"><button class="home-cta" onclick="showPage('guias')">Explorar las guías →</button><button class="home-cta secondary" onclick="showPage('criaturas')">Conocer las criaturas</button></div>
   </div>
+  <div class="home-block"><div class="home-heading"><span class="eyebrow">EMPIEZA TU AVENTURA</span><h2>¿Qué encontrarás aquí?</h2><p>Información pensada para jugadores nuevos y veteranos.</p></div>
+    <div class="categories home-categories">
+      <button class="category" onclick="showPage('criaturas')"><h3>🦕 Datos de dinosaurios</h3><p>Conoce sus características, habilidades, fortalezas y particularidades.</p></button>
+      <button class="category" onclick="showPage('guias')"><h3>📚 Aprende a jugar</h3><p>Guías para entender cómo usar cada criatura y desenvolverte mejor en la isla.</p></button>
+      <button class="category" onclick="showPage('supervivencia')"><h3>🧭 Consejos de supervivencia</h3><p>Orientación para explorar, sobrevivir y tomar mejores decisiones durante tus partidas.</p></button>
+    </div>
+  </div>
+  <div class="home-block"><div class="home-heading"><span class="eyebrow">EXPLORA EL CONTENIDO</span><h2>Secciones de la página</h2><p>Cada apartado tiene un propósito. Entra al que más te interese.</p></div>
+    <div class="categories home-categories">
+      <button class="category section-card" onclick="showPage('carnivoros')"><h3>🦖 Carnívoros</h3><p>Fichas y guías de depredadores: conoce sus rasgos y aprende a utilizarlos.</p><span class="card-link">Ver sección →</span></button>
+      <button class="category section-card" onclick="showPage('herbivoros')"><h3>🌿 Herbívoros</h3><p>Descubre a los herbívoros, sus características y cómo desenvolverte con ellos.</p><span class="card-link">Ver sección →</span></button>
+      <button class="category section-card" onclick="showPage('supervivencia')"><h3>🏕️ Supervivencia</h3><p>Consejos generales para comenzar, explorar y sobrevivir en The Cursed Isle.</p><span class="card-link">Ver sección →</span></button>
+      <button class="category section-card" onclick="showPage('criaturas')"><h3>📖 Catálogo de criaturas</h3><p>Un espacio para consultar las criaturas disponibles en la enciclopedia.</p><span class="card-link">Ver sección →</span></button>
+      <button class="category section-card" onclick="showPage('guias')"><h3>🗺️ Biblioteca de guías</h3><p>Accede a las guías organizadas por categorías.</p><span class="card-link">Ver sección →</span></button>
+      <button class="category section-card" onclick="showPage('acerca')"><h3>ℹ️ Acerca del proyecto</h3><p>Conoce el propósito de TCICONCARNOX y a quienes colaboran en él.</p><span class="card-link">Ver sección →</span></button>
+    </div>
+  </div>
+  <div class="home-note"><span>🌱</span><p><strong>Un proyecto en crecimiento.</strong> El contenido se irá ampliando con nuevas criaturas, datos y guías. Algunas secciones todavía están en desarrollo.</p></div>
 </section>
 <section id="guias" class="section">
   <h2>📖 Biblioteca de guías</h2>
@@ -122,9 +142,13 @@ footer{text-align:center;padding:30px 12px 35px;margin-top:35px;color:#9aada0;bo
 </section>
 <section id="herbivoros" class="section"><h2>🌿 Guías de herbívoros</h2><div class="info">Próximamente: fichas y guías de los dinosaurios herbívoros.</div></section>
 <section id="supervivencia" class="section"><h2>🏕️ Supervivencia</h2><div class="info">Próximamente: consejos y estrategias para sobrevivir en The Cursed Isle.</div></section>
-<section id="acerca" class="section"><h2>Acerca del proyecto</h2><div class="info">TCICONCARNOX es una wiki independiente dedicada a The Cursed Isle, creada para reunir información útil para su comunidad.</div></section>
+<section id="acerca" class="section"><h2>ℹ️ Acerca del proyecto</h2>
+  <div class="info">TCICONCARNOX es una wiki independiente y comunitaria dedicada a The Cursed Isle. Su objetivo es reunir información clara y útil para ayudar especialmente a los nuevos jugadores: conocer los dinosaurios, entender sus características, aprender cómo utilizarlos y encontrar consejos para disfrutar más del juego.</div>
+  <div class="credits-grid"><div class="credit-card creator-card"><span class="credit-label">CREADOR DEL PROYECTO</span><div class="credit-name">✦ Carnox</div><p>Idea, creación y desarrollo de TCICONCARNOX.</p></div>
+  <div class="credit-card"><span class="credit-label">EQUIPO DE AYUDANTES</span><div class="helper-list"><span>Red456</span><span>Kaise</span><span>Sombra</span><span>Dante</span></div><p>Gracias por su apoyo y colaboración con el proyecto.</p></div></div>
+  <p class="independent-note">TCICONCARNOX es un proyecto independiente, no oficial y sin afiliación con los creadores de The Cursed Isle.</p></section>
 </main>
-<footer>TCICONCARNOX © 2026<br><br>Proyecto independiente. No oficial.</footer>
+<footer><strong>TCICONCARNOX</strong> · Enciclopedia comunitaria de The Cursed Isle<br><br>Creado por Carnox · Con la ayuda de Red456, Kaise, Sombra y Dante<br><br>Proyecto independiente y no oficial. © 2026</footer>
 <script>
 function showDino(name,file,description){
   const image=document.getElementById('detail-image');
@@ -140,7 +164,8 @@ function showPage(page,button){
   document.querySelectorAll('.section').forEach(section=>section.classList.remove('active'));
   target.classList.add('active');
   document.querySelectorAll('nav button').forEach(item=>item.classList.remove('active'));
-  const navButton=button||document.querySelector('nav button[data-page="guias"]');
+  const navPage=page==='carnivoros'||page==='herbivoros'||page==='supervivencia'?'guias':page;
+  const navButton=button||document.querySelector('nav button[data-page="'+navPage+'"]');
   if(navButton)navButton.classList.add('active');
   window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 }
