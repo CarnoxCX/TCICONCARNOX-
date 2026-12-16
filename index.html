@@ -76,6 +76,7 @@ footer{text-align:center;padding:30px 12px 35px;margin-top:35px;color:#9aada0;bo
 <nav aria-label="Navegación principal">
   <button class="active" data-page="inicio" onclick="showPage('inicio',this)">Inicio</button>
   <button data-page="guias" onclick="showPage('guias',this)">Guías</button>
+  <button data-page="reglas" onclick="showPage('reglas',this)">Reglas</button>
   <button data-page="criaturas" onclick="showPage('criaturas',this)">Criaturas</button>
   <button data-page="acerca" onclick="showPage('acerca',this)">Acerca de</button>
 </nav>
@@ -89,6 +90,7 @@ footer{text-align:center;padding:30px 12px 35px;margin-top:35px;color:#9aada0;bo
   </div>
   <div class="home-block"><div class="home-heading"><span class="eyebrow">EMPIEZA TU AVENTURA</span><h2>¿Qué encontrarás aquí?</h2><p>Información pensada para jugadores nuevos y veteranos.</p></div>
     <div class="categories home-categories">
+      <button class="category" onclick="showPage('reglas')"><h3>📜 Reglas del juego</h3><p>Aprende las normas de juego limpio y evita comportamientos que puedan causar sanciones.</p></button>
       <button class="category" onclick="showPage('criaturas')"><h3>🦕 Datos de dinosaurios</h3><p>Conoce sus características, habilidades, fortalezas y particularidades.</p></button>
       <button class="category" onclick="showPage('guias')"><h3>📚 Aprende a jugar</h3><p>Guías para entender cómo usar cada criatura y desenvolverte mejor en la isla.</p></button>
       <button class="category" onclick="showPage('supervivencia')"><h3>🧭 Consejos de supervivencia</h3><p>Orientación para explorar, sobrevivir y tomar mejores decisiones durante tus partidas.</p></button>
@@ -113,7 +115,20 @@ footer{text-align:center;padding:30px 12px 35px;margin-top:35px;color:#9aada0;bo
     <button class="category" onclick="showPage('carnivoros')"><h3>🦖 Carnívoros</h3><p>Conoce a los depredadores y explora sus fichas.</p></button>
     <button class="category" onclick="showPage('herbivoros')"><h3>🌿 Herbívoros</h3><p>Información para conocer a los supervivientes herbívoros.</p></button>
     <button class="category" onclick="showPage('supervivencia')"><h3>🏕️ Supervivencia</h3><p>Consejos y conocimientos para sobrevivir en la isla.</p></button>
+    <button class="category" onclick="showPage('reglas')"><h3>📜 Reglas del juego</h3><p>Conoce las normas generales y las recomendaciones para jugar limpiamente.</p></button>
   </div>
+</section>
+<section id="reglas" class="section">
+  <h2>📜 Reglas de The Cursed Isle</h2>
+  <p class="section-intro">Una guía básica para entender las normas de juego limpio y evitar problemas al jugar.</p>
+  <div class="categories">
+    <article class="category"><h3>🚫 Nada de trampas</h3><p>No utilices cheats, hacks, clientes modificados ni programas no autorizados que alteren el juego o den ventajas injustas.</p></article>
+    <article class="category"><h3>🎮 Usa el cliente oficial</h3><p>Juega desde el cliente oficial. El equipo del juego ha advertido que el uso repetido de software prohibido puede acabar en un baneo permanente.</p></article>
+    <article class="category"><h3>🤝 Juego limpio</h3><p>Respeta a los demás jugadores y evita aprovechar errores o herramientas externas para obtener ventajas injustas.</p></article>
+    <article class="category"><h3>📢 Reporta comportamientos sospechosos</h3><p>Si detectas trampas o actividad sospechosa, comunícalo mediante los canales oficiales del juego en lugar de intentar resolverlo por tu cuenta.</p></article>
+  </div>
+  <div class="info"><strong>Importante:</strong> Las reglas específicas de combate, caza, límites de grupo y comportamiento pueden depender del servidor o de sus actualizaciones. Antes de jugar, revisa las normas publicadas por el servidor en el que estés. Esta wiki es independiente y no sustituye las reglas oficiales.</div>
+  <p class="independent-note">La información sobre software no autorizado y juego limpio se basa en comunicados del canal oficial de The Cursed Dinosaur Isle. Las normas pueden cambiar con futuras actualizaciones.</p>
 </section>
 <section id="criaturas" class="section">
   <h2>🦕 Criaturas</h2>
@@ -147,10 +162,10 @@ footer{text-align:center;padding:30px 12px 35px;margin-top:35px;color:#9aada0;bo
 <section id="acerca" class="section"><h2>ℹ️ Acerca del proyecto</h2>
   <div class="info">TCICONCARNOX es una wiki independiente y comunitaria dedicada a The Cursed Isle. Su objetivo es reunir información clara y útil para ayudar especialmente a los nuevos jugadores: conocer los dinosaurios, entender sus características, aprender cómo utilizarlos y encontrar consejos para disfrutar más del juego.</div>
   <div class="credits-grid"><div class="credit-card creator-card"><span class="credit-label">CREADOR DEL PROYECTO</span><div class="credit-name">✦ Carnox</div><p>Idea, creación y desarrollo de TCICONCARNOX.</p></div>
-  <div class="credit-card"><span class="credit-label">EQUIPO DE AYUDANTES</span><div class="helper-list"><span>Red456</span><span>Kaise</span><span>Sombra</span><span>Dante</span></div><p>Gracias por su apoyo y colaboración con el proyecto.</p></div></div>
+  <div class="credit-card"><span class="credit-label">EQUIPO DE AYUDANTES</span><div class="helper-list"><span>Red456</span><span>Kaise</span><span>Sombra</span><span>Dante</span><span>Bachira</span><span>Don hambriento</span><span>k1ryu_g4mer</span></div><p>Gracias por su apoyo y colaboración con el proyecto.</p></div></div>
   <p class="independent-note">TCICONCARNOX es un proyecto independiente, no oficial y sin afiliación con los creadores de The Cursed Isle.</p></section>
 </main>
-<footer><strong>TCICONCARNOX</strong> · Enciclopedia comunitaria de The Cursed Isle<br><br>Creado por Carnox · Con la ayuda de Red456, Kaise, Sombra y Dante<br><br>Proyecto independiente y no oficial. © 2026</footer>
+<footer><strong>TCICONCARNOX</strong> · Enciclopedia comunitaria de The Cursed Isle<br><br>Creado por Carnox · Con la ayuda de Red456, Kaise, Sombra, Dante, Bachira, Don hambriento y k1ryu_g4mer<br><br>Proyecto independiente y no oficial. © 2026</footer>
 <script>
 function showDino(name,file,description){
   const image=document.getElementById('detail-image');
