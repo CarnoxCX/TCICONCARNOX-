@@ -1,256 +1,300 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b16">
+<meta name="description" content="Wiki independiente de The Cursed Isle: guías, dinosaurios y supervivencia.">
 <title>TCICONCARNOX | The Cursed Isle</title>
-
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #101613;
-    color: white;
-    min-height: 100vh;
-}
-
-header {
-    padding: 25px 15px;
-    text-align: center;
-    background: rgba(0,0,0,0.35);
-    border-bottom: 1px solid #ffffff20;
-}
-
-.logo {
-    font-size: 30px;
-    font-weight: bold;
-    color: #d9e8dc;
-    letter-spacing: 3px;
-}
-
-.subtitle {
-    color: #a8b9ac;
-    margin-top: 8px;
-    font-size: 13px;
-}
-
-nav {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 18px 10px;
-}
-
-nav button, .category {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.2);
-    color: white;
-    padding: 12px 20px;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: 0.25s;
-    font-size: 14px;
-}
-
-nav button:hover, .category:hover {
-    background: rgba(255,255,255,0.16);
-    border-color: #b7d5bd;
-}
-
-main {
-    max-width: 950px;
-    margin: auto;
-    padding: 25px 18px;
-}
-
-.hero {
-    text-align: center;
-    padding: 65px 15px;
-    border: 1px solid #ffffff25;
-    border-radius: 18px;
-    background: linear-gradient(145deg, #243b2d, #111b16);
-}
-
-.hero h1 {
-    font-size: 35px;
-    margin-bottom: 15px;
-}
-
-.hero p {
-    color: #c0d0c3;
-    line-height: 1.7;
-}
-
-.section {
-    display: none;
-    padding-top: 25px;
-}
-
-.section.active {
-    display: block;
-}
-
-h2 {
-    margin-bottom: 18px;
-    color: #d8e9dc;
-}
-
-.categories {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 15px;
-}
-
-.category {
-    text-align: left;
-    min-height: 110px;
-}
-
-.category h3 {
-    margin-bottom: 10px;
-    font-size: 19px;
-}
-
-.category p {
-    color: #b4c2b7;
-    font-size: 13px;
-}
-
-.info {
-    margin-top: 20px;
-    padding: 20px;
-    border: 1px solid #ffffff20;
-    border-radius: 14px;
-    background: rgba(255,255,255,0.04);
-    color: #b9c8bd;
-    line-height: 1.6;
-}
-
-footer {
-    text-align: center;
-    padding: 30px 10px;
-    margin-top: 45px;
-    color: #84958a;
-    border-top: 1px solid #ffffff20;
-    font-size: 12px;
-}
+:root{color-scheme:dark;--leaf:#a9e6b5;--leaf-bright:#dcffe1;--glass:rgba(16,31,23,.43);--line:rgba(225,255,231,.27);--muted:#c5d9ca;--shadow:0 18px 55px rgba(0,0,0,.24);--mint:#b9f4c7;--lime:#d7f28b;--aqua:#9ce8df;--gold:#f0d49b}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Segoe UI,Arial,sans-serif;background:#142019 url('images/backgrounds/fondo.png') center top/cover no-repeat fixed;color:#f4faf5;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(120deg,rgba(8,19,12,.48),rgba(18,39,26,.32) 52%,rgba(5,16,11,.46))}
+button{font:inherit;-webkit-tap-highlight-color:transparent}button:focus:not(:focus-visible){outline:none}[role="button"]{-webkit-tap-highlight-color:transparent}
+header{position:relative;text-align:center;padding:34px 18px 25px;background:linear-gradient(180deg,rgba(5,13,8,.82),rgba(8,20,13,.38));border-bottom:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);animation:dropIn .8s both}
+.logo{font-size:clamp(25px,5vw,39px);font-weight:850;letter-spacing:.17em;color:#e7f8e9;text-shadow:0 0 25px rgba(146,220,158,.28)}
+.subtitle{color:#b7cbbb;margin-top:9px;font-size:13px;letter-spacing:.08em}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:center;flex-wrap:wrap;gap:9px;padding:13px 12px;background:rgba(8,19,13,.62);border-bottom:1px solid rgba(220,255,226,.13);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+nav button,.category,.back-button{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(230,255,236,.12),rgba(230,255,236,.035));border:1px solid var(--line);color:#f3fff5;padding:11px 19px;border-radius:12px;cursor:pointer;transition:transform .28s cubic-bezier(.2,.8,.2,1),background .28s,border-color .28s,box-shadow .28s}
+nav button:after,.category:after{content:"";position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(110deg,transparent,rgba(255,255,255,.13),transparent);transition:transform .65s}
+nav button:hover:after,.category:hover:after{transform:translateX(120%)}
+nav button:hover,.category:hover,.back-button:hover{transform:translateY(-3px);background:rgba(153,216,164,.17);border-color:rgba(196,245,203,.55);box-shadow:0 9px 25px rgba(0,0,0,.2),0 0 18px rgba(135,207,147,.1)}
+nav button.active{background:rgba(145,207,155,.2);border-color:rgba(196,245,203,.58);box-shadow:inset 0 0 18px rgba(169,230,177,.08)}
+button:focus-visible{outline:2px solid var(--leaf-bright);outline-offset:3px}
+main{width:min(1100px,100%);margin:auto;padding:34px 20px 20px}
+.section{display:none;padding:12px 0 24px}
+.section.active{display:block;animation:sectionIn .28s ease-out both}
+.hero,.info,.category,.dino-card{background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:clamp(48px,9vw,90px) 22px;border-radius:25px;background:linear-gradient(135deg,rgba(224,255,230,.13),rgba(146,207,159,.055));border:1px solid rgba(231,255,235,.34);box-shadow:0 22px 70px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(2px);pointer-events:none}
+.hero:before{width:260px;height:260px;right:-100px;top:-130px;background:rgba(159,224,166,.12);animation:floatGlow 9s ease-in-out infinite alternate}
+.hero:after{width:190px;height:190px;left:-90px;bottom:-110px;background:rgba(89,155,104,.15);animation:floatGlow 11s ease-in-out infinite alternate-reverse}
+.hero h1{font-size:clamp(30px,6vw,49px);letter-spacing:.08em;margin-bottom:17px;text-shadow:0 5px 24px rgba(0,0,0,.45)}
+.hero p{max-width:650px;margin:auto;color:#d2e3d5;line-height:1.8}
+.section h2{font-size:clamp(22px,4vw,29px);color:#e1f4e4;margin:8px 0 20px}
+.section-intro{color:var(--muted);line-height:1.7;margin:-8px 0 20px}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.category{text-align:left;min-height:135px;padding:21px;border-radius:18px}
+.category h3{font-size:19px;margin-bottom:11px;color:#e8f8eb}
+.category p{font-size:13px;line-height:1.6;color:var(--muted)}
+.info{margin-top:18px;padding:22px;border-radius:17px;color:#c5d6c9;line-height:1.75}
+.dino-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+ .dino-card{cursor:pointer;position:relative;overflow:hidden;border-radius:18px;min-height:260px;display:flex;flex-direction:column;transition:transform .32s,border-color .32s,box-shadow .32s}
+ .dino-card:hover{transform:translateY(-7px);border-color:rgba(191,241,198,.75);box-shadow:0 22px 45px rgba(0,0,0,.4),0 0 25px rgba(138,204,148,.12)}
+.dino-card:focus-visible{outline:2px solid var(--leaf-bright);outline-offset:4px}
+.dino-image{height:185px;display:grid;place-items:center;padding:10px;background:radial-gradient(ellipse,rgba(154,213,160,.19),transparent 68%)}
+.dino-image img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 12px rgba(0,0,0,.38));transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.dino-card:hover .dino-image img{transform:scale(1.07) translateY(-3px)}
+.dino-name{padding:14px 16px 17px;border-top:1px solid rgba(220,255,226,.12);font-weight:700;letter-spacing:.04em;color:#e6f6e8}
+.dino-tag{display:inline-block;margin-left:8px;padding:4px 8px;border:1px solid rgba(181,228,188,.2);border-radius:20px;color:#b9d9bf;font-size:10px;font-weight:500;letter-spacing:.05em}
+.survival-guide-card{background-image:linear-gradient(rgba(5,17,10,.38),rgba(5,17,10,.58)),url('images/backgrounds/fondo-supervivencia.png');background-position:center;background-size:cover;background-repeat:no-repeat;min-height:155px;text-shadow:0 2px 8px rgba(0,0,0,.8)}.survival-guide-card:hover,.survival-guide-card:focus-visible{background-image:linear-gradient(rgba(5,17,10,.28),rgba(5,17,10,.48)),url('images/backgrounds/fondo-supervivencia.png');background-position:center;background-size:cover;background-repeat:no-repeat}.survival-panel{background:linear-gradient(rgba(5,17,10,.42),rgba(5,17,10,.62)),url('images/backgrounds/fondo-supervivencia.png') center/cover;border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:var(--shadow);color:#f0faf1;line-height:1.75}
+.herbivore-panel{padding:clamp(18px,4vw,30px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(rgba(8,19,13,.48),rgba(8,19,13,.58)),url('images/backgrounds/fondo-fosiles-herbivoros.png') center/cover;box-shadow:var(--shadow)}
+.carnivore-panel{padding:clamp(18px,4vw,30px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(rgba(8,19,13,.48),rgba(8,19,13,.58)),url('images/backgrounds/fondo-fosiles-carnivoros.png') center/cover;box-shadow:var(--shadow)}
+.guide-category-card{background-position:center;background-size:cover;background-repeat:no-repeat;min-height:155px;text-shadow:0 2px 8px rgba(0,0,0,.8)}.carnivore-guide-card{background-image:linear-gradient(rgba(5,17,10,.48),rgba(5,17,10,.62)),url('images/backgrounds/fondo-fosiles-carnivoros.png')}.herbivore-guide-card{background-image:linear-gradient(rgba(5,17,10,.48),rgba(5,17,10,.62)),url('images/backgrounds/fondo-fosiles-herbivoros.png')}.guide-category-card:hover,.guide-category-card:focus-visible{background-color:rgba(8,19,13,.35);background-position:center;background-size:cover;background-repeat:no-repeat}.carnivore-guide-card:hover,.carnivore-guide-card:focus-visible{background-image:linear-gradient(rgba(5,17,10,.35),rgba(5,17,10,.5)),url('images/backgrounds/fondo-fosiles-carnivoros.png')}.herbivore-guide-card:hover,.herbivore-guide-card:focus-visible{background-image:linear-gradient(rgba(5,17,10,.35),rgba(5,17,10,.5)),url('images/backgrounds/fondo-fosiles-herbivoros.png')}footer{text-align:center;padding:30px 12px 35px;margin-top:35px;color:#9aada0;border-top:1px solid var(--line);font-size:12px;background:rgba(5,13,8,.38)}
+.dino-card{background:rgba(17,34,24,.58);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.dino-detail-panel{padding:clamp(17px,4vw,30px);border:1px solid rgba(225,255,231,.3);border-radius:23px;background:linear-gradient(115deg,rgba(7,19,12,.38),rgba(9,22,14,.58)),url('images/backgrounds/fondo-carnivoros.png') center/cover;box-shadow:var(--shadow);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.dino-detail-content{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(220px,.9fr);align-items:center;gap:clamp(15px,4vw,35px);margin-top:18px;min-height:330px}
+.dino-detail-image{min-height:280px;display:grid;place-items:center;background:radial-gradient(ellipse,rgba(177,238,180,.22),transparent 68%);border-radius:18px}
+.dino-detail-image img{width:100%;max-height:390px;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(0,0,0,.5));animation:detailReveal .55s cubic-bezier(.2,.8,.2,1) both}
+.dino-detail-copy h2{font-size:clamp(28px,5vw,42px);margin:14px 0;color:#f1ffe9;text-shadow:0 4px 20px rgba(0,0,0,.55)}
+.dino-detail-copy p{color:#e0eee1;line-height:1.8;font-size:15px}
+@keyframes detailReveal{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:650px){.dino-detail-content{grid-template-columns:1fr;gap:8px}.dino-detail-image{min-height:220px}.dino-detail-image img{max-height:280px}.dino-detail-copy{text-align:center;padding:8px 5px 15px}}
+.home-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:28px}.home-cta{padding:13px 21px;border-radius:12px;border:1px solid rgba(220,255,226,.42);background:rgba(177,231,185,.2);color:#f4fff5;font-weight:700;cursor:pointer;transition:transform .25s,background .25s,box-shadow .25s}.home-cta:hover{transform:translateY(-3px);background:rgba(177,231,185,.3);box-shadow:0 10px 25px rgba(0,0,0,.18)}.home-cta.secondary{background:rgba(255,255,255,.07)}.home-block{margin-top:42px}.home-heading{text-align:center;margin-bottom:20px}.home-heading h2{font-size:clamp(23px,4vw,30px);margin:8px 0}.home-heading p{color:var(--muted);font-size:14px;line-height:1.6}.eyebrow,.credit-label{font-size:10px;letter-spacing:.18em;color:var(--lime);font-weight:800}.home-categories .category{min-height:150px}.section-card{display:flex;flex-direction:column;align-items:flex-start}.card-link{margin-top:auto;padding-top:14px;color:var(--mint);font-size:12px;font-weight:700}.home-note{display:flex;align-items:center;gap:14px;margin-top:26px;padding:19px 22px;border-radius:16px;background:rgba(205,255,214,.09);border:1px solid rgba(220,255,226,.2);color:var(--muted);line-height:1.65}.home-note span{font-size:25px}.home-note strong{color:#e8f8eb}.credits-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px}.credit-card{padding:23px;border:1px solid var(--line);border-radius:18px;background:rgba(207,255,215,.09);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}.helpers-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0;border:0;background:none;color:#eaffeb;font:inherit;font-weight:850;letter-spacing:.16em;text-align:left;cursor:pointer}.helpers-toggle span:last-child{font-size:20px;transition:transform .3s}.helpers-toggle[aria-expanded="true"] span:last-child{transform:rotate(180deg)}.helpers-expanded{margin-top:18px;padding:19px;border:1px solid rgba(220,255,226,.25);border-radius:15px;background:rgba(4,16,9,.34);animation:sectionIn .28s ease-out both}.helpers-expanded[hidden]{display:none}.helpers-expanded .helper-list{margin-top:0}.helpers-expanded p{margin-top:15px}.credit-name{font-size:27px;font-weight:800;color:#eaffeb;margin:13px 0 7px}.credit-card p{font-size:13px;line-height:1.65;color:var(--muted);margin-top:12px}.helper-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.helper-list span{padding:8px 12px;border:1px solid rgba(220,255,226,.23);border-radius:20px;background:rgba(255,255,255,.07);color:#effff0;font-size:13px}.creator-card{background:linear-gradient(135deg,rgba(183,236,190,.16),rgba(255,255,255,.045))}.independent-note{margin-top:20px;color:#9fb5a4;font-size:12px;line-height:1.6;text-align:center}@media(max-width:600px){.home-actions{flex-direction:column}.home-cta{width:100%}.home-block{margin-top:32px}.home-note{align-items:flex-start;padding:16px}}@keyframes sectionIn{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dropIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes floatGlow{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(12px,17px,0) scale(1.12)}}
+@media(max-width:700px){body{background-attachment:fixed;background-size:cover}.hero,.info,.category,.dino-card,.credit-card{backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}}
+@media(hover:none){nav button:hover,.category:hover,.back-button:hover,.dino-card:hover,.home-cta:hover{transform:none;box-shadow:var(--shadow)}nav button:after,.category:after{display:none}}
+@media(max-width:600px){header{padding:27px 12px 20px}nav{gap:7px;padding:10px 7px}nav button{padding:10px 13px;font-size:13px}main{padding:23px 13px}.hero{border-radius:19px}.dino-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.dino-card{min-height:205px}.dino-image{height:145px;padding:6px}.dino-name{font-size:13px;padding:12px 10px}.dino-tag{display:table;margin:7px 0 0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.dino-category-heading{display:flex;align-items:center;gap:14px;margin:30px 0 17px;color:#e8f8eb;font-size:15px;font-weight:850;letter-spacing:.13em}.dino-category-heading:before,.dino-category-heading:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(207,245,213,.55))}.dino-category-heading:after{background:linear-gradient(90deg,rgba(207,245,213,.55),transparent)}
 </style>
 </head>
-
 <body>
-
 <header>
-    <div class="logo">TCICONCARNOX</div>
-    <p class="subtitle">Wiki independiente de The Cursed Isle</p>
+  <div class="logo">TCICONCARNOX</div>
+  <p class="subtitle">WIKI INDEPENDIENTE DE THE CURSED ISLE</p>
 </header>
-
-<nav>
-    <button onclick="showPage('inicio')">Inicio</button>
-    <button onclick="showPage('guias')">Guías</button>
-    <button onclick="showPage('criaturas')">Criaturas</button>
-    <button onclick="showPage('acerca')">Acerca de</button>
+<nav aria-label="Navegación principal">
+  <button class="active" data-page="inicio" onclick="showPage('inicio',this)">Inicio</button>
+  <button data-page="guias" onclick="showPage('guias',this)">Guías</button>
+  <button data-page="reglas" onclick="showPage('reglas',this)">Reglas</button>
+  <button data-page="criaturas" onclick="showPage('criaturas',this)">Dinosaurios</button>
+  <button data-page="acerca" onclick="showPage('acerca',this)">Acerca de</button>
 </nav>
-
 <main>
-
 <section id="inicio" class="section active">
-    <div class="hero">
-        <h1>THE CURSED ISLE</h1>
-        <p>
-            Explora nuestra enciclopedia independiente.
-            Encuentra información, guías y descubre
-            todo sobre las criaturas de la isla.
-        </p>
+  <div class="hero">
+    <span class="dino-tag">ENCICLOPEDIA DE LA COMUNIDAD</span>
+    <h1>BIENVENIDO A TCICONCARNOX</h1>
+    <p>¿Eres nuevo en The Cursed Isle o quieres conocer mejor a sus dinosaurios? Esta wiki independiente está hecha para ayudarte a aprender, mejorar tu experiencia de juego y descubrir cómo aprovechar las características de cada dinosaurio.</p>
+    <div class="home-actions"><button class="home-cta" onclick="showPage('guias')">Explorar las guías →</button><button class="home-cta secondary" onclick="showPage('criaturas')">Conocer los dinosaurios</button></div>
+  </div>
+  <div class="home-block"><div class="home-heading"><span class="eyebrow">EMPIEZA TU AVENTURA</span><h2>¿Qué encontrarás aquí?</h2><p>Información pensada para jugadores nuevos y veteranos.</p></div>
+    <div class="categories home-categories">
+      <button class="category" onclick="showPage('reglas')"><h3>📜 Reglas del juego</h3><p>Aprende las normas de juego limpio y evita comportamientos que puedan causar sanciones.</p></button>
+      <button class="category" onclick="showPage('criaturas')"><h3>🦕 Datos de dinosaurios</h3><p>Conoce sus características, habilidades, fortalezas y particularidades.</p></button>
+      <button class="category" onclick="showPage('guias')"><h3>📚 Aprende a jugar</h3><p>Guías para entender cómo usar cada dinosaurio y desenvolverte mejor en la isla.</p></button>
+      <button class="category" onclick="showPage('supervivencia')"><h3>🧭 Consejos de supervivencia</h3><p>Orientación para explorar, sobrevivir y tomar mejores decisiones durante tus partidas.</p></button>
     </div>
+  </div>
+  <div class="home-block"><div class="home-heading"><span class="eyebrow">EXPLORA EL CONTENIDO</span><h2>Secciones de la página</h2><p>Cada apartado tiene un propósito. Entra al que más te interese.</p></div>
+    <div class="categories home-categories">
+      <button class="category section-card" onclick="showPage('guias');showGuideCategory('carnivoros')"><h3>🦖 Guías de carnívoros</h3><p>Consejos y guías para aprender a utilizar los dinosaurios carnívoros.</p><span class="card-link">Ver guías →</span></button>
+      <button class="category section-card" onclick="showPage('guias');showGuideCategory('herbivoros')"><h3>🌿 Guías de herbívoros</h3><p>Consejos y guías para aprender a utilizar los dinosaurios herbívoros.</p><span class="card-link">Ver guías →</span></button>
+      <button class="category section-card" onclick="showPage('supervivencia')"><h3>🏕️ Supervivencia</h3><p>Consejos generales para comenzar, explorar y sobrevivir en The Cursed Isle.</p><span class="card-link">Ver sección →</span></button>
+      <button class="category section-card" onclick="showPage('criaturas')"><h3>📖 Catálogo de dinosaurios</h3><p>Un espacio para consultar los dinosaurios disponibles en la enciclopedia.</p><span class="card-link">Ver sección →</span></button>
+      <button class="category section-card" onclick="showPage('guias')"><h3>🗺️ Biblioteca de guías</h3><p>Accede a las guías organizadas por categorías.</p><span class="card-link">Ver sección →</span></button>
+      <button class="category section-card" onclick="showPage('acerca')"><h3>ℹ️ Acerca del proyecto</h3><p>Conoce el propósito de TCICONCARNOX y a quienes colaboran en él.</p><span class="card-link">Ver sección →</span></button>
+    </div>
+  </div>
+  <div class="home-note"><span>🌱</span><p><strong>Un proyecto en crecimiento.</strong> El contenido se irá ampliando con nuevos dinosaurios, datos y guías. Algunas secciones todavía están en desarrollo.</p></div>
 </section>
-
 <section id="guias" class="section">
-    <h2>📖 Biblioteca de guías</h2>
-
-    <div class="categories">
-        <button class="category" onclick="showPage('carnivoros')">
-            <h3>🦖 Carnívoros</h3>
-            <p>Guías y consejos para depredadores.</p>
-        </button>
-
-        <button class="category" onclick="showPage('herbivoros')">
-            <h3>🌿 Herbívoros</h3>
-            <p>Información para supervivientes herbívoros.</p>
-        </button>
-
-        <button class="category" onclick="showPage('supervivencia')">
-            <h3>🏕️ Supervivencia</h3>
-            <p>Consejos para sobrevivir en la isla.</p>
-        </button>
-    </div>
+  <h2>📖 Biblioteca de guías</h2>
+  <p class="section-intro">Elige una sección para comenzar tu exploración.</p>
+  <div class="categories">
+    <button class="category guide-category-card carnivore-guide-card" onclick="showGuideCategory('carnivoros')"><h3>🦖 Guías de carnívoros</h3><p>Consejos para conocer y utilizar los dinosaurios carnívoros.</p></button>
+    <button class="category guide-category-card herbivore-guide-card" onclick="showGuideCategory('herbivoros')"><h3>🌿 Guías de herbívoros</h3><p>Consejos para conocer y utilizar los dinosaurios herbívoros.</p></button>
+    <button class="category guide-category-card survival-guide-card" onclick="showGuideCategory('supervivencia')"><h3>🏕️ Supervivencia</h3><p>Consejos y conocimientos para sobrevivir en la isla.</p></button>
+  </div>
+  <div id="guide-content" class="info" hidden></div>
 </section>
-
+<section id="reglas" class="section">
+  <h2>📜 Reglas del juego</h2>
+  <p class="section-intro">Aquí encontrarás las reglas de The Cursed Isle.</p>
+  <div class="info">Contenido próximamente.</div>
+</section>
 <section id="criaturas" class="section">
-    <h2>🦕 Criaturas</h2>
-    <div class="info">
-        Próximamente encontrarás aquí el catálogo
-        de criaturas de The Cursed Isle.
+  <h2>🦕 Dinosaurios</h2>
+  <p class="section-intro">Explora el catálogo de dinosaurios de The Cursed Isle, organizado por categorías.</p>
+  <div class="dino-category-heading"><span>🦖 CARNÍVOROS</span></div>
+    <div class="dino-grid">
+      <article class="dino-card" role="button" tabindex="0" onclick="showDino('Coelophysis','coelophisis.png','Pequeño terópodo ágil.')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDino('Coelophysis','coelophisis.png','Pequeño terópodo ágil.')}"><div class="dino-image"><img src="images/carnivoros/coelophisis.png" alt="Coelophysis" loading="lazy" decoding="async"></div><div class="dino-name">Coelophysis <span class="dino-tag">Carnívoro</span></div></article>
+      <article class="dino-card" role="button" tabindex="0" onclick="showDino('T-Rex','T-Rex.png','Uno de los grandes depredadores de la enciclopedia.')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDino('T-Rex','T-Rex.png','Uno de los grandes depredadores de la enciclopedia.')}"><div class="dino-image"><img src="images/carnivoros/T-Rex.png" alt="T-Rex" loading="lazy" decoding="async"></div><div class="dino-name">T-Rex <span class="dino-tag">Carnívoro</span></div></article>
+      <article class="dino-card" role="button" tabindex="0" onclick="showDino('Dilophosaurio','Dilophosaurio.png','Terópodo reconocido por sus crestas.')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDino('Dilophosaurio','Dilophosaurio.png','Terópodo reconocido por sus crestas.')}"><div class="dino-image"><img src="images/carnivoros/Dilophosaurio.png" alt="Dilophosaurio" loading="lazy" decoding="async"></div><div class="dino-name">Dilophosaurio <span class="dino-tag">Carnívoro</span></div></article>
+      <article class="dino-card" role="button" tabindex="0" onclick="showDino('Gualong','Gualong.png','Pequeño tiranosauroide emplumado.')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDino('Gualong','Gualong.png','Pequeño tiranosauroide emplumado.')}"><div class="dino-image"><img src="images/carnivoros/Gualong.png" alt="Gualong" loading="lazy" decoding="async"></div><div class="dino-name">Gualong <span class="dino-tag">Carnívoro</span></div></article>
+      <article class="dino-card" role="button" tabindex="0" onclick="showDino('Austroraptor','Austroraptor.png','Dromeosáurido de gran tamaño.')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDino('Austroraptor','Austroraptor.png','Dromeosáurido de gran tamaño.')}"><div class="dino-image"><img src="images/carnivoros/Austroraptor.png" alt="Austroraptor" loading="lazy" decoding="async"></div><div class="dino-name">Austroraptor <span class="dino-tag">Carnívoro</span></div></article>
+      <article class="dino-card" role="button" tabindex="0" onclick="showDino('Deinonichus','Deinonichus.png','Dromeosáurido ágil y ligero.')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDino('Deinonichus','Deinonichus.png','Dromeosáurido ágil y ligero.')}"><div class="dino-image"><img src="images/carnivoros/Deinonichus.png" alt="Deinonichus" loading="lazy" decoding="async"></div><div class="dino-name">Deinonichus <span class="dino-tag">Carnívoro</span></div></article>
     </div>
+  <div class="dino-category-heading"><span>🌿 HERBÍVOROS</span></div>
+  <div class="info">Próximamente se añadirán aquí los dinosaurios herbívoros.</div>
+  <div class="dino-category-heading"><span>🦴 DINOSAURIOS ELIMINADOS</span></div>
+  <div class="info">Próximamente se añadirán aquí los dinosaurios eliminados del juego.</div>
 </section>
 
-<section id="carnivoros" class="section">
-    <h2>🦖 Guías de carnívoros</h2>
-    <div class="info">
-        Próximamente: fichas, estadísticas y guías
-        de los dinosaurios carnívoros.
+<section id="dino-detalle" class="section">
+  <div class="dino-detail-panel" id="dino-detail-panel" data-category="carnivoros">
+    <button class="back-button" onclick="goBackFromDino()">← Volver</button>
+    <div class="dino-detail-content">
+      <div class="dino-detail-image"><img id="detail-image" src="" alt=""></div>
+      <div class="dino-detail-copy"><span class="dino-tag" id="detail-category">CARNÍVORO</span><h2 id="detail-name"></h2><p id="detail-description"></p></div>
     </div>
+  </div>
 </section>
 
-<section id="herbivoros" class="section">
-    <h2>🌿 Guías de herbívoros</h2>
-    <div class="info">
-        Próximamente: fichas, estadísticas y guías
-        de los dinosaurios herbívoros.
-    </div>
-</section>
-
-<section id="supervivencia" class="section">
-    <h2>🏕️ Supervivencia</h2>
-    <div class="info">
-        Próximamente: consejos y estrategias
-        para sobrevivir en The Cursed Isle.
-    </div>
-</section>
-
-<section id="acerca" class="section">
-    <h2>Acerca del proyecto</h2>
-    <div class="info">
-        TCICONCARNOX es una wiki independiente
-        dedicada a The Cursed Isle, creada para
-        reunir información útil para su comunidad.
-    </div>
-</section>
-
+<section id="supervivencia" class="section"><h2>🏕️ Supervivencia</h2><div class="survival-panel">Próximamente: consejos y estrategias para sobrevivir en The Cursed Isle.</div></section>
+<section id="acerca" class="section"><h2>ℹ️ Acerca del proyecto</h2>
+  <div class="info">TCICONCARNOX es una wiki independiente y comunitaria dedicada a The Cursed Isle. Su objetivo es reunir información clara y útil para ayudar especialmente a los nuevos jugadores: conocer los dinosaurios, entender sus características, aprender cómo utilizarlos y encontrar consejos para disfrutar más del juego.</div>
+  <div class="credits-grid"><div class="credit-card creator-card"><span class="credit-label">CREADOR DEL PROYECTO</span><div class="credit-name">✦ Carnox</div><p>Idea, creación y desarrollo de TCICONCARNOX.</p></div>
+  <div class="credit-card"><button class="helpers-toggle" type="button" aria-expanded="false" aria-controls="helpers-expanded" onclick="toggleHelpers(this)"><span>AYUDANTES</span><span aria-hidden="true">⌄</span></button><div class="helpers-expanded" id="helpers-expanded" hidden><div class="helper-list"><span>Red456</span><span>Kaise</span><span>Sombra</span><span>Dante</span><span>Bachira</span><span>Don hambriento</span><span>k1ryu_g4mer</span><span>yusepe(emaron)</span></div><p>Gracias por su apoyo y colaboración con el proyecto.</p></div></div></div>
+  <p class="independent-note">TCICONCARNOX es un proyecto independiente, no oficial y sin afiliación con los creadores de The Cursed Isle.</p></section>
 </main>
-
-<footer>
-    TCICONCARNOX © 2026
-    <br><br>
-    Proyecto independiente. No oficial.
-</footer>
-
+<footer><strong>TCICONCARNOX</strong> · Enciclopedia comunitaria de The Cursed Isle<br><br>Creado por Carnox · Con la colaboración del equipo de ayudantes<br><br>Proyecto independiente y no oficial. © 2026</footer>
 <script>
-function showPage(page) {
-    document.querySelectorAll('.section').forEach(section => {
-        section.classList.remove('active');
-    });
-
-    document.getElementById(page).classList.add('active');
-    window.scrollTo(0, 0);
+function toggleHelpers(button){
+  const panel=document.getElementById(button.getAttribute("aria-controls"));
+  const expanded=button.getAttribute("aria-expanded")==="true";
+  button.setAttribute("aria-expanded",String(!expanded));
+  panel.hidden=expanded;
+}
+let previousPage='criaturas';
+function showGuideCategory(category){
+  const panel=document.getElementById('guide-content');
+  if(!panel)return;
+  const guideContent={
+    carnivoros:`<h3>🦖 Guías de carnívoros</h3>
+      <p style="margin-top:10px">Selecciona un dinosaurio para consultar su guía.</p>
+      <div class="dino-grid" style="margin-top:18px">
+        <article class="dino-card" role="button" tabindex="0" onclick="toggleCoelophysisGuide()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCoelophysisGuide()}">
+          <div class="dino-image"><img src="images/carnivoros/coelophisis.png" alt="Coelophysis" loading="lazy"></div>
+          <div class="dino-name">Coelophysis <span class="dino-tag">Inicial · Ver guía</span></div>
+        </article>
+        <article class="dino-card" role="button" tabindex="0" onclick="toggleDeinonychusGuide()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDeinonychusGuide()}">
+          <div class="dino-image"><img src="images/carnivoros/Deinonichus.png" alt="Deinonychus" loading="lazy"></div>
+          <div class="dino-name">Deinonychus <span class="dino-tag">Inicial · Ver guía</span></div>
+        </article>
+      </div>
+      <div id="deinonychus-guide-detail" class="info" hidden>
+        <button class="back-button" type="button" onclick="toggleDeinonychusGuide()">← Volver a carnívoros</button>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,.45fr);gap:14px;align-items:center;margin-top:14px">
+          <div><span class="dino-tag">CARNÍVORO · INICIAL</span><h2 style="margin:10px 0">Deinonychus</h2><p>Es un dinosaurio pequeño y rápido que puede resultar muy molesto cuando actúa en manada. Su mejor estrategia es coordinarse con otros miembros de su especie.</p></div>
+          <img src="images/carnivoros/Deinonichus.png" alt="Deinonychus" loading="lazy" style="width:100%;max-height:150px;object-fit:contain">
+        </div>
+        <h3 style="margin:20px 0 10px">Características</h3>
+        <p>💨 <strong>Velocidad:</strong> muy buena · ❤️ <strong>Vida:</strong> algo baja · ⚔️ <strong>Daño:</strong> bajo.</p>
+        <p style="margin-top:8px"><strong>Recomendación:</strong> jugar en manadas de 3 o más para aprovechar mejor sus habilidades.</p>
+        <h3 style="margin:20px 0 10px">Habilidades activas</h3>
+        <div class="categories" style="grid-template-columns:repeat(auto-fit,minmax(175px,1fr))">
+          <div class="credit-card"><span class="dino-tag">ACTIVA</span><h3 style="margin:8px 0">Cuchillas de guerra</h3><p>Da una patada con las garras que puede derribar dinosaurios pequeños y causar sangrado.</p></div>
+          <div class="credit-card"><span class="dino-tag">ACTIVA</span><h3 style="margin:8px 0">Grito de guerra</h3><p>Ruge y eleva la moral propia y la de su grupo, haciendo que gasten menos resistencia durante un periodo de tiempo.</p></div>
+        </div>
+        <h3 style="margin:20px 0 10px">Habilidades pasivas</h3>
+        <div class="categories" style="grid-template-columns:repeat(auto-fit,minmax(175px,1fr))">
+          <div class="credit-card"><span class="dino-tag">PASIVA</span><h3 style="margin:8px 0">El poder de la manada</h3><p>Cuando está en manada, aumenta su defensa.</p></div>
+          <div class="credit-card"><span class="dino-tag">PASIVA</span><h3 style="margin:8px 0">Oleada de poder</h3><p>Cuando tiene poca vida, aumenta su daño y la probabilidad de causar sangrado.</p></div>
+        </div>
+        <h3 style="margin:20px 0 8px">Consejo</h3>
+        <p>Evita depender de tu fuerza individual. Mantente cerca de la manada para aprovechar el aumento de defensa y coordina el Grito de guerra para reducir el gasto de resistencia del grupo.</p>
+      </div>
+      <div id="coelophysis-guide-detail" class="info" hidden>
+        <button class="back-button" type="button" onclick="toggleCoelophysisGuide()">← Volver a carnívoros</button>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,.45fr);gap:14px;align-items:center;margin-top:14px">
+          <div><span class="dino-tag">CARNÍVORO</span><h2 style="margin:10px 0">Coelophysis</h2><p>Un dinosaurio pequeño, con poca vida y poco daño, pero con una velocidad extraordinaria. Gracias a sus habilidades pasivas puede convertirse fácilmente en uno de los dinosaurios más rápidos del juego.</p></div>
+          <img src="images/carnivoros/coelophisis.png" alt="Coelophysis" loading="lazy" style="width:100%;max-height:130px;object-fit:contain">
+        </div>
+        <h3 style="margin:20px 0 10px">Características</h3>
+        <p>❤️ <strong>Vida:</strong> muy baja · ⚔️ <strong>Daño:</strong> bajo · 💨 <strong>Velocidad:</strong> extraordinaria.</p>
+        <p style="margin-top:8px"><strong>Estilo de juego:</strong> suele jugarse en solitario. Su mayor ventaja es la movilidad: puede aprovechar oportunidades y escapar con rapidez.</p>
+        <h3 style="margin:20px 0 10px">Habilidades</h3>
+        <div class="categories" style="grid-template-columns:repeat(auto-fit,minmax(175px,1fr))">
+          <div class="credit-card"><span class="dino-tag">ACTIVA</span><h3 style="margin:8px 0">Grito de Guerra</h3><p>Ruge, elevando su moral y aumentando temporalmente su daño.</p></div>
+          <div class="credit-card"><span class="dino-tag">ACTIVA</span><h3 style="margin:8px 0">Trofeo de Carne</h3><p>Asesta un golpe devastador con mayor daño; al usarlo, obtiene carne comestible.</p></div>
+          <div class="credit-card"><span class="dino-tag">PASIVA</span><h3 style="margin:8px 0">Oleada de Poder</h3><p>Con poca salud, consume menos resistencia y aumenta su velocidad de movimiento.</p></div>
+          <div class="credit-card"><span class="dino-tag">PASIVA</span><h3 style="margin:8px 0">¡Juntos somos fuertes!</h3><p>Con miembros de la manada cerca, gasta menos resistencia. El efecto se acumula un número limitado de veces.</p></div>
+          <div class="credit-card"><span class="dino-tag">PASIVA</span><h3 style="margin:8px 0">Apetito Loco</h3><p>Al llevar un trozo de carne en la boca, su velocidad aumenta todavía más.</p></div>
+        </div>
+        <h3 style="margin:20px 0 8px">Consejo</h3>
+        <p>Aprovecha su velocidad para desplazarte y escapar de situaciones desfavorables. No dependas de su resistencia ni de su daño.</p>
+      </div>`,
+    herbivoros:`<h3>🌿 Guías de herbívoros</h3>
+      <p style="margin-top:10px">Selecciona un dinosaurio para consultar su guía.</p>
+      <div class="dino-grid" style="margin-top:18px">
+        <article class="dino-card" role="button" tabindex="0" onclick="toggleOrnithomimusGuide()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleOrnithomimusGuide()}">
+          <div class="dino-image" aria-hidden="true" style="font-size:76px">🦕</div>
+          <div class="dino-name">Ornithomimus <span class="dino-tag">Inicial · Ver guía</span></div>
+        </article>
+      </div>
+      <div id="ornithomimus-guide-detail" class="info" hidden>
+        <button class="back-button" type="button" onclick="toggleOrnithomimusGuide()">← Volver a herbívoros</button>
+        <span class="dino-tag">HERBÍVORO · INICIAL</span>
+        <h2 style="margin:10px 0">Ornithomimus</h2>
+        <p>Es uno de los tres dinosaurios iniciales de The Cursed Isle. Su guía detallada estará disponible cuando se añadan sus características y habilidades.</p>
+      </div>`,
+    supervivencia:`<h3>🏕️ Supervivencia</h3><p style="margin-top:10px">Aquí se reunirán los consejos y estrategias para sobrevivir en The Cursed Isle.</p>`
+  };
+  const selected=guideContent[category];
+  if(!selected)return;
+  panel.innerHTML=selected;
+  panel.hidden=false;
+  panel.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+}
+function toggleDeinonychusGuide(){
+  const detail=document.getElementById('deinonychus-guide-detail');
+  if(!detail)return;
+  detail.hidden=!detail.hidden;
+  if(!detail.hidden)detail.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+}
+function toggleOrnithomimusGuide(){
+  const detail=document.getElementById('ornithomimus-guide-detail');
+  if(!detail)return;
+  detail.hidden=!detail.hidden;
+  if(!detail.hidden)detail.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+}
+function toggleCoelophysisGuide(){
+  const detail=document.getElementById('coelophysis-guide-detail');
+  if(!detail)return;
+  detail.hidden=!detail.hidden;
+  if(!detail.hidden)detail.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+}
+function showDino(name,file,description,category='carnivoros'){
+  const active=document.querySelector('.section.active');
+  previousPage=active&&active.id!=='dino-detalle'?active.id:'criaturas';
+  const image=document.getElementById('detail-image');
+  image.loading='eager';
+  image.decoding='async';
+  image.src='images/'+category+'/'+file;
+  image.alt=name;
+  document.getElementById('detail-name').textContent=name;
+  document.getElementById('detail-description').textContent=description;
+  document.getElementById('dino-detail-panel').dataset.category=category;
+  document.getElementById('detail-category').textContent=category==='herbivoros'?'HERBÍVORO':'CARNÍVORO';
+  showPage('dino-detalle');
+}
+function goBackFromDino(){showPage(previousPage);}
+function showPage(page,button){
+  const target=document.getElementById(page);
+  if(!target)return;
+  document.querySelectorAll('.section').forEach(section=>section.classList.remove('active'));
+  target.classList.add('active');
+  document.querySelectorAll('nav button').forEach(item=>item.classList.remove('active'));
+  const navPage=page==='dino-detalle'?'criaturas':page==='supervivencia'?'guias':page;
+  const navButton=button||document.querySelector('nav button[data-page="'+navPage+'"]');
+  if(navButton)navButton.classList.add('active');
+  window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 }
 </script>
-
 </body>
 </html>
