@@ -145,30 +145,17 @@ footer{text-align:center;padding:30px 12px 35px;margin-top:35px;color:#9aada0;bo
   <div class="dino-category-heading"><span>🦴 DINOSAURIOS ELIMINADOS</span></div>
   <div class="info">Próximamente se añadirán aquí los dinosaurios eliminados del juego.</div>
 </section>
-<section id="carnivoros" class="section">
-  <div class="carnivore-panel">
-    <h2>🦖 Guías de carnívoros</h2>
-    <p class="section-intro">Explora los depredadores incorporados a la enciclopedia.</p>
-    <div class="dino-grid">
-      <article class="dino-card" role="button" tabindex="0" onclick="showDino('Coelophysis','coelophisis.png','Pequeño terópodo ágil.')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDino('Coelophysis','coelophisis.png','Pequeño terópodo ágil.')}"><div class="dino-image"><img src="images/carnivoros/coelophisis.png" alt="Coelophysis" loading="lazy" decoding="async"></div><div class="dino-name">Coelophysis <span class="dino-tag">Carnívoro</span></div></article>
-      <article class="dino-card" role="button" tabindex="0" onclick="showDino('T-Rex','T-Rex.png','Uno de los grandes depredadores de la enciclopedia.')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDino('T-Rex','T-Rex.png','Uno de los grandes depredadores de la enciclopedia.')}"><div class="dino-image"><img src="images/carnivoros/T-Rex.png" alt="T-Rex" loading="lazy" decoding="async"></div><div class="dino-name">T-Rex <span class="dino-tag">Carnívoro</span></div></article>
-      <article class="dino-card" role="button" tabindex="0" onclick="showDino('Dilophosaurio','Dilophosaurio.png','Terópodo reconocido por sus crestas.')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDino('Dilophosaurio','Dilophosaurio.png','Terópodo reconocido por sus crestas.')}"><div class="dino-image"><img src="images/carnivoros/Dilophosaurio.png" alt="Dilophosaurio" loading="lazy" decoding="async"></div><div class="dino-name">Dilophosaurio <span class="dino-tag">Carnívoro</span></div></article>
-      <article class="dino-card" role="button" tabindex="0" onclick="showDino('Gualong','Gualong.png','Pequeño tiranosauroide emplumado.')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDino('Gualong','Gualong.png','Pequeño tiranosauroide emplumado.')}"><div class="dino-image"><img src="images/carnivoros/Gualong.png" alt="Gualong" loading="lazy" decoding="async"></div><div class="dino-name">Gualong <span class="dino-tag">Carnívoro</span></div></article>
-      <article class="dino-card" role="button" tabindex="0" onclick="showDino('Austroraptor','Austroraptor.png','Dromeosáurido de gran tamaño.')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDino('Austroraptor','Austroraptor.png','Dromeosáurido de gran tamaño.')}"><div class="dino-image"><img src="images/carnivoros/Austroraptor.png" alt="Austroraptor" loading="lazy" decoding="async"></div><div class="dino-name">Austroraptor <span class="dino-tag">Carnívoro</span></div></article>
-      <article class="dino-card" role="button" tabindex="0" onclick="showDino('Deinonichus','Deinonichus.png','Dromeosáurido ágil y ligero.')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDino('Deinonichus','Deinonichus.png','Dromeosáurido ágil y ligero.')}"><div class="dino-image"><img src="images/carnivoros/Deinonichus.png" alt="Deinonichus" loading="lazy" decoding="async"></div><div class="dino-name">Deinonichus <span class="dino-tag">Carnívoro</span></div></article>
-    </div>
-  </div>
-</section>
+
 <section id="dino-detalle" class="section">
   <div class="dino-detail-panel" id="dino-detail-panel" data-category="carnivoros">
-    <button class="back-button" onclick="showPage('criaturas')">← Volver a dinosaurios</button>
+    <button class="back-button" onclick="goBackFromDino()">← Volver</button>
     <div class="dino-detail-content">
       <div class="dino-detail-image"><img id="detail-image" src="" alt=""></div>
       <div class="dino-detail-copy"><span class="dino-tag" id="detail-category">CARNÍVORO</span><h2 id="detail-name"></h2><p id="detail-description"></p></div>
     </div>
   </div>
 </section>
-<section id="herbivoros" class="section"><div class="herbivore-panel"><h2>🌿 Guías de herbívoros</h2><div class="info">Próximamente: fichas y guías de los dinosaurios herbívoros.</div></div></section>
+
 <section id="supervivencia" class="section"><h2>🏕️ Supervivencia</h2><div class="info">Próximamente: consejos y estrategias para sobrevivir en The Cursed Isle.</div></section>
 <section id="acerca" class="section"><h2>ℹ️ Acerca del proyecto</h2>
   <div class="info">TCICONCARNOX es una wiki independiente y comunitaria dedicada a The Cursed Isle. Su objetivo es reunir información clara y útil para ayudar especialmente a los nuevos jugadores: conocer los dinosaurios, entender sus características, aprender cómo utilizarlos y encontrar consejos para disfrutar más del juego.</div>
@@ -184,7 +171,29 @@ function toggleHelpers(button){
   button.setAttribute("aria-expanded",String(!expanded));
   panel.hidden=expanded;
 }
+let previousPage='criaturas';
+function showGuideCategory(category){
+  const panel=document.getElementById('guide-content');
+  const guideContent={
+    carnivoros:['🦖 Guías de carnívoros','Aquí se reunirán las guías para aprender a utilizar los dinosaurios carnívoros.'],
+    herbivoros:['🌿 Guías de herbívoros','Aquí se reunirán las guías para aprender a utilizar los dinosaurios herbívoros.'],
+    supervivencia:['🏕️ Supervivencia','Aquí se reunirán los consejos y estrategias para sobrevivir en The Cursed Isle.']
+  };
+  const selected=guideContent[category];
+  if(!panel||!selected)return;
+  panel.replaceChildren();
+  const heading=document.createElement('h3');
+  heading.textContent=selected[0];
+  const description=document.createElement('p');
+  description.textContent=selected[1];
+  description.style.marginTop='10px';
+  panel.append(heading,description);
+  panel.hidden=false;
+  panel.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+}
 function showDino(name,file,description,category='carnivoros'){
+  const active=document.querySelector('.section.active');
+  previousPage=active&&active.id!=='dino-detalle'?active.id:'criaturas';
   const image=document.getElementById('detail-image');
   image.loading='eager';
   image.decoding='async';
@@ -196,6 +205,7 @@ function showDino(name,file,description,category='carnivoros'){
   document.getElementById('detail-category').textContent=category==='herbivoros'?'HERBÍVORO':'CARNÍVORO';
   showPage('dino-detalle');
 }
+function goBackFromDino(){showPage(previousPage);}
 function showPage(page,button){
   const target=document.getElementById(page);
   if(!target)return;
