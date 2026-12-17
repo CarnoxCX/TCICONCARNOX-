@@ -49,6 +49,7 @@ main{width:min(1100px,100%);margin:auto;padding:34px 20px 20px}
 .dino-card:hover .dino-image img{transform:scale(1.07) translateY(-3px)}
 .dino-name{padding:14px 16px 17px;border-top:1px solid rgba(220,255,226,.12);font-weight:700;letter-spacing:.04em;color:#e6f6e8}
 .dino-tag{display:inline-block;margin-left:8px;padding:4px 8px;border:1px solid rgba(181,228,188,.2);border-radius:20px;color:#b9d9bf;font-size:10px;font-weight:500;letter-spacing:.05em}
+.survival-guide-card{background-image:linear-gradient(rgba(5,17,10,.38),rgba(5,17,10,.58)),url('images/backgrounds/fondo-supervivencia.png');background-position:center;background-size:cover;background-repeat:no-repeat;min-height:155px;text-shadow:0 2px 8px rgba(0,0,0,.8)}.survival-guide-card:hover,.survival-guide-card:focus-visible{background-image:linear-gradient(rgba(5,17,10,.28),rgba(5,17,10,.48)),url('images/backgrounds/fondo-supervivencia.png');background-position:center;background-size:cover;background-repeat:no-repeat}.survival-panel{background:linear-gradient(rgba(5,17,10,.42),rgba(5,17,10,.62)),url('images/backgrounds/fondo-supervivencia.png') center/cover;border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:var(--shadow);color:#f0faf1;line-height:1.75}
 .herbivore-panel{padding:clamp(18px,4vw,30px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(rgba(8,19,13,.48),rgba(8,19,13,.58)),url('images/backgrounds/fondo-fosiles-herbivoros.png') center/cover;box-shadow:var(--shadow)}
 .carnivore-panel{padding:clamp(18px,4vw,30px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(rgba(8,19,13,.48),rgba(8,19,13,.58)),url('images/backgrounds/fondo-fosiles-carnivoros.png') center/cover;box-shadow:var(--shadow)}
 .guide-category-card{background-position:center;background-size:cover;background-repeat:no-repeat;min-height:155px;text-shadow:0 2px 8px rgba(0,0,0,.8)}.carnivore-guide-card{background-image:linear-gradient(rgba(5,17,10,.48),rgba(5,17,10,.62)),url('images/backgrounds/fondo-fosiles-carnivoros.png')}.herbivore-guide-card{background-image:linear-gradient(rgba(5,17,10,.48),rgba(5,17,10,.62)),url('images/backgrounds/fondo-fosiles-herbivoros.png')}.guide-category-card:hover,.guide-category-card:focus-visible{background-color:rgba(8,19,13,.35);background-position:center;background-size:cover;background-repeat:no-repeat}.carnivore-guide-card:hover,.carnivore-guide-card:focus-visible{background-image:linear-gradient(rgba(5,17,10,.35),rgba(5,17,10,.5)),url('images/backgrounds/fondo-fosiles-carnivoros.png')}.herbivore-guide-card:hover,.herbivore-guide-card:focus-visible{background-image:linear-gradient(rgba(5,17,10,.35),rgba(5,17,10,.5)),url('images/backgrounds/fondo-fosiles-herbivoros.png')}footer{text-align:center;padding:30px 12px 35px;margin-top:35px;color:#9aada0;border-top:1px solid var(--line);font-size:12px;background:rgba(5,13,8,.38)}
@@ -117,7 +118,7 @@ main{width:min(1100px,100%);margin:auto;padding:34px 20px 20px}
   <div class="categories">
     <button class="category guide-category-card carnivore-guide-card" onclick="showGuideCategory('carnivoros')"><h3>🦖 Guías de carnívoros</h3><p>Consejos para conocer y utilizar los dinosaurios carnívoros.</p></button>
     <button class="category guide-category-card herbivore-guide-card" onclick="showGuideCategory('herbivoros')"><h3>🌿 Guías de herbívoros</h3><p>Consejos para conocer y utilizar los dinosaurios herbívoros.</p></button>
-    <button class="category" onclick="showGuideCategory('supervivencia')"><h3>🏕️ Supervivencia</h3><p>Consejos y conocimientos para sobrevivir en la isla.</p></button>
+    <button class="category guide-category-card survival-guide-card" onclick="showGuideCategory('supervivencia')"><h3>🏕️ Supervivencia</h3><p>Consejos y conocimientos para sobrevivir en la isla.</p></button>
   </div>
   <div id="guide-content" class="info" hidden></div>
 </section>
@@ -154,7 +155,7 @@ main{width:min(1100px,100%);margin:auto;padding:34px 20px 20px}
   </div>
 </section>
 
-<section id="supervivencia" class="section"><h2>🏕️ Supervivencia</h2><div class="info">Próximamente: consejos y estrategias para sobrevivir en The Cursed Isle.</div></section>
+<section id="supervivencia" class="section"><h2>🏕️ Supervivencia</h2><div class="survival-panel">Próximamente: consejos y estrategias para sobrevivir en The Cursed Isle.</div></section>
 <section id="acerca" class="section"><h2>ℹ️ Acerca del proyecto</h2>
   <div class="info">TCICONCARNOX es una wiki independiente y comunitaria dedicada a The Cursed Isle. Su objetivo es reunir información clara y útil para ayudar especialmente a los nuevos jugadores: conocer los dinosaurios, entender sus características, aprender cómo utilizarlos y encontrar consejos para disfrutar más del juego.</div>
   <div class="credits-grid"><div class="credit-card creator-card"><span class="credit-label">CREADOR DEL PROYECTO</span><div class="credit-name">✦ Carnox</div><p>Idea, creación y desarrollo de TCICONCARNOX.</p></div>
