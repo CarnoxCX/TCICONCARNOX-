@@ -49,10 +49,12 @@ main{width:min(1100px,100%);margin:auto;padding:34px 20px 20px}
 .dino-card:hover .dino-image img{transform:scale(1.07) translateY(-3px)}
 .dino-name{padding:14px 16px 17px;border-top:1px solid rgba(220,255,226,.12);font-weight:700;letter-spacing:.04em;color:#e6f6e8}
 .dino-tag{display:inline-block;margin-left:8px;padding:4px 8px;border:1px solid rgba(181,228,188,.2);border-radius:20px;color:#b9d9bf;font-size:10px;font-weight:500;letter-spacing:.05em}
-.carnivore-panel{padding:clamp(18px,4vw,30px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(rgba(8,19,13,.48),rgba(8,19,13,.58)),url('images/backgrounds/fondo-carnivoros.png') center/cover;box-shadow:var(--shadow)}
+.carnivore-panel{padding:clamp(18px,4vw,30px);border:1px solid var(--line);border-radius:22px;background:rgba(8,19,13,.48);box-shadow:var(--shadow)}
 footer{text-align:center;padding:30px 12px 35px;margin-top:35px;color:#9aada0;border-top:1px solid var(--line);font-size:12px;background:rgba(5,13,8,.38)}
 .dino-card{background:rgba(17,34,24,.58);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
-.dino-detail-panel{padding:clamp(17px,4vw,30px);border:1px solid rgba(225,255,231,.3);border-radius:23px;background:linear-gradient(115deg,rgba(7,19,12,.38),rgba(9,22,14,.58)),url('images/backgrounds/fondo-carnivoros.png') center/cover;box-shadow:var(--shadow);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.dino-detail-panel{padding:clamp(17px,4vw,30px);border:1px solid rgba(225,255,231,.3);border-radius:23px;background:linear-gradient(115deg,rgba(7,19,12,.58),rgba(9,22,14,.68));box-shadow:var(--shadow);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.dino-detail-panel[data-category="carnivoros"]{background:linear-gradient(115deg,rgba(7,19,12,.38),rgba(9,22,14,.58)),url('images/backgrounds/fondo-fosiles-carnivoros.png') center/cover}
+.dino-detail-panel[data-category="herbivoros"]{background:linear-gradient(115deg,rgba(7,19,12,.38),rgba(9,22,14,.58)),url('images/backgrounds/fondo-fosiles-herbivoros.png') center/cover}
 .dino-detail-content{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(220px,.9fr);align-items:center;gap:clamp(15px,4vw,35px);margin-top:18px;min-height:330px}
 .dino-detail-image{min-height:280px;display:grid;place-items:center;background:radial-gradient(ellipse,rgba(177,238,180,.22),transparent 68%);border-radius:18px}
 .dino-detail-image img{width:100%;max-height:390px;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(0,0,0,.5));animation:detailReveal .55s cubic-bezier(.2,.8,.2,1) both}
@@ -157,11 +159,11 @@ footer{text-align:center;padding:30px 12px 35px;margin-top:35px;color:#9aada0;bo
   </div>
 </section>
 <section id="dino-detalle" class="section">
-  <div class="dino-detail-panel">
+  <div class="dino-detail-panel" id="dino-detail-panel" data-category="carnivoros">
     <button class="back-button" onclick="showPage('criaturas')">← Volver a dinosaurios</button>
     <div class="dino-detail-content">
       <div class="dino-detail-image"><img id="detail-image" src="" alt=""></div>
-      <div class="dino-detail-copy"><span class="dino-tag">CARNÍVORO</span><h2 id="detail-name"></h2><p id="detail-description"></p></div>
+      <div class="dino-detail-copy"><span class="dino-tag" id="detail-category">CARNÍVORO</span><h2 id="detail-name"></h2><p id="detail-description"></p></div>
     </div>
   </div>
 </section>
@@ -181,14 +183,16 @@ function toggleHelpers(button){
   button.setAttribute("aria-expanded",String(!expanded));
   panel.hidden=expanded;
 }
-function showDino(name,file,description){
+function showDino(name,file,description,category='carnivoros'){
   const image=document.getElementById('detail-image');
   image.loading='eager';
   image.decoding='async';
-  image.src='images/carnivoros/'+file;
+  image.src='images/'+category+'/'+file;
   image.alt=name;
   document.getElementById('detail-name').textContent=name;
   document.getElementById('detail-description').textContent=description;
+  document.getElementById('dino-detail-panel').dataset.category=category;
+  document.getElementById('detail-category').textContent=category==='herbivoros'?'HERBÍVORO':'CARNÍVORO';
   showPage('dino-detalle');
 }
 function showPage(page,button){
