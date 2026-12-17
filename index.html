@@ -12,7 +12,7 @@
 html{scroll-behavior:smooth}
 body{font-family:Inter,Segoe UI,Arial,sans-serif;background:#142019 url('images/backgrounds/fondo.png') center top/cover no-repeat fixed;color:#f4faf5;min-height:100vh;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(120deg,rgba(8,19,12,.48),rgba(18,39,26,.32) 52%,rgba(5,16,11,.46))}
-button{font:inherit}
+button{font:inherit;-webkit-tap-highlight-color:transparent}button:focus:not(:focus-visible){outline:none}[role="button"]{-webkit-tap-highlight-color:transparent}
 header{position:relative;text-align:center;padding:34px 18px 25px;background:linear-gradient(180deg,rgba(5,13,8,.82),rgba(8,20,13,.38));border-bottom:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);animation:dropIn .8s both}
 .logo{font-size:clamp(25px,5vw,39px);font-weight:850;letter-spacing:.17em;color:#e7f8e9;text-shadow:0 0 25px rgba(146,220,158,.28)}
 .subtitle{color:#b7cbbb;margin-top:9px;font-size:13px;letter-spacing:.08em}
