@@ -172,20 +172,43 @@ function toggleHelpers(button){
 let previousPage='criaturas';
 function showGuideCategory(category){
   const panel=document.getElementById('guide-content');
+  if(!panel)return;
   const guideContent={
-    carnivoros:['🦖 Guías de carnívoros','Aquí se reunirán las guías para aprender a utilizar los dinosaurios carnívoros.'],
-    herbivoros:['🌿 Guías de herbívoros','Aquí se reunirán las guías para aprender a utilizar los dinosaurios herbívoros.'],
-    supervivencia:['🏕️ Supervivencia','Aquí se reunirán los consejos y estrategias para sobrevivir en The Cursed Isle.']
+    carnivoros:`<h3>🦖 Guías de carnívoros</h3>
+      <p style="margin-top:10px">Guías para conocer las características y habilidades de los dinosaurios carnívoros.</p>
+      <article class="info" style="margin-top:18px;background:rgba(5,17,10,.48)">
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,.7fr);gap:18px;align-items:center">
+          <div>
+            <span class="dino-tag">CARNÍVORO · GUÍA</span>
+            <h2 style="margin:12px 0">Coelophysis</h2>
+            <p>Un dinosaurio pequeño, con poca vida y poco daño, pero con una velocidad extraordinaria. Gracias a sus habilidades pasivas puede convertirse fácilmente en uno de los dinosaurios más rápidos del juego.</p>
+          </div>
+          <img src="images/carnivoros/coelophisis.png" alt="Coelophysis" loading="lazy" style="width:100%;max-height:190px;object-fit:contain;filter:drop-shadow(0 12px 12px rgba(0,0,0,.4))">
+        </div>
+        <h3 style="margin:24px 0 12px">Características y estilo de juego</h3>
+        <ul style="padding-left:20px;line-height:1.8;color:var(--muted)">
+          <li><strong>Vida:</strong> muy baja.</li>
+          <li><strong>Daño:</strong> bajo.</li>
+          <li><strong>Velocidad:</strong> extraordinaria; puede ser uno de los más rápidos del juego.</li>
+          <li><strong>Estilo habitual:</strong> suele jugarse en solitario.</li>
+        </ul>
+        <h3 style="margin:24px 0 12px">Habilidades</h3>
+        <div class="categories" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">
+          <div class="credit-card"><span class="dino-tag">ACTIVA</span><h3 style="margin:10px 0">Grito de Guerra</h3><p>El dinosaurio ruge, elevando su moral y aumentando temporalmente su daño.</p></div>
+          <div class="credit-card"><span class="dino-tag">ACTIVA</span><h3 style="margin:10px 0">Trofeo de Carne</h3><p>Asesta un golpe devastador con mayor daño. Al utilizarlo, obtiene carne comestible.</p></div>
+          <div class="credit-card"><span class="dino-tag">PASIVA</span><h3 style="margin:10px 0">Oleada de Poder</h3><p>Cuando tiene poca salud, su consumo de resistencia disminuye y su velocidad de movimiento aumenta.</p></div>
+          <div class="credit-card"><span class="dino-tag">PASIVA</span><h3 style="margin:10px 0">¡Juntos somos fuertes!</h3><p>Cuando los miembros de la manada están cerca, gastas menos resistencia. El efecto se acumula una cantidad limitada de veces.</p></div>
+          <div class="credit-card"><span class="dino-tag">PASIVA</span><h3 style="margin:10px 0">Apetito Loco</h3><p>Cuando lleva un trozo de carne en la boca, su velocidad aumenta todavía más.</p></div>
+        </div>
+        <h3 style="margin:24px 0 10px">Consejo de uso</h3>
+        <p>Su principal ventaja es la movilidad. Aprovecha su velocidad para desplazarte, buscar oportunidades y escapar de situaciones desfavorables. No dependas de su resistencia ni de su daño.</p>
+      </article>`,
+    herbivoros:`<h3>🌿 Guías de herbívoros</h3><p style="margin-top:10px">Aquí se reunirán las guías para aprender a utilizar los dinosaurios herbívoros.</p>`,
+    supervivencia:`<h3>🏕️ Supervivencia</h3><p style="margin-top:10px">Aquí se reunirán los consejos y estrategias para sobrevivir en The Cursed Isle.</p>`
   };
   const selected=guideContent[category];
-  if(!panel||!selected)return;
-  panel.replaceChildren();
-  const heading=document.createElement('h3');
-  heading.textContent=selected[0];
-  const description=document.createElement('p');
-  description.textContent=selected[1];
-  description.style.marginTop='10px';
-  panel.append(heading,description);
+  if(!selected)return;
+  panel.innerHTML=selected;
   panel.hidden=false;
   panel.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
 }
